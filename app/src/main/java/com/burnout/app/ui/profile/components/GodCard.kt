@@ -128,7 +128,7 @@ fun GodCard(
                     )
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
-                            text = "$weight",
+                            text = String.format("%.2f", weight),
                             style = MaterialTheme.typography.displaySmall.withExpressiveFlex(
                                 weight = 800, width = 120f, round = 100f
                             ),
