@@ -29,17 +29,18 @@ class BurnoutApplication : Application(), Configuration.Provider {
         super.onCreate()
         NotificationHelper.createNotificationChannel(this)
         CoroutineScope(Dispatchers.IO).launch {
-            seedExercisesIfEmpty()
+            seedExercises()
         }
     }
 
-    private suspend fun seedExercisesIfEmpty() {
-        if (repository.exerciseCount() > 0) return
+    private suspend fun seedExercises() {
         val jsonString = assets.open("data/standardized_exercises.json")
-            .bufferedReader()
-            .use { it.readText() }
-        val exercises = Json { ignoreUnknownKeys = true }
+            .bufferedReader().use { it.readText() }
+        val fromAsset = Json { ignoreUnknownKeys = true }
             .decodeFromString<List<Exercise>>(jsonString)
-        repository.addExercises(exercises)
+
+        val existing = repository.getExercises().associateBy { it.id }
+        val changed = fromAsset.filter { existing[it.id] != it }
+        if (changed.isNotEmpty()) repository.addExercises(changed)
     }
 }
