@@ -5,17 +5,18 @@
     "muscleGroup": "Cardio",
     "instructions": "Run at a steady pace for a set distance or time, maintaining good form and breathing.",
     "tracksReps": false,
-    "tracksduration": true,
+    "tracksDuration": true,
     "tracksDistance": true,
     "supportsWeight": false,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.4,
-      "Hamstrings": 0.3,
-      "Calves": 0.3
+      "QUADS": 0.4,
+      "HAMSTRINGS": 0.3,
+      "CALVES": 0.3
     },
-    "equipment": "None"
+    "equipment": "BODYWEIGHT",
+    "variantOf": "cardio"
   },
   {
     "id": "tricep_rope_pushdown",
@@ -23,16 +24,17 @@
     "muscleGroup": "Arms",
     "instructions": "Stand facing a cable machine with a rope attachment. Grip the rope with both hands, elbows close to your body, and push the rope down until your arms are fully extended.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Triceps Brachii": 0.7,
-      "Forearm Muscles": 0.3
+      "TRICEPS": 0.7,
+      "FOREARMS": 0.3
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "tricep_extension",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -42,17 +44,18 @@
     "muscleGroup": "Chest",
     "instructions": "Lie on a bench with a barbell at chest level. Grip the barbell and press it upwards until your arms are fully extended, then lower it back down to your chest.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major": 0.5,
-      "Triceps Brachii": 0.3,
-      "Deltoid (Anterior)": 0.2
+      "CHEST": 0.5,
+      "TRICEPS": 0.3,
+      "DELTS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bench_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -62,17 +65,18 @@
     "muscleGroup": "Chest",
     "instructions": "Lie on a bench with a dumbbell in each hand at chest level. Grip the dumbbells and press them upwards until your arms are fully extended, then lower them back down to your chest.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major": 0.5,
-      "Triceps Brachii": 0.3,
-      "Deltoid (Anterior)": 0.2
+      "CHEST": 0.5,
+      "TRICEPS": 0.3,
+      "DELTS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bench_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -82,17 +86,18 @@
     "muscleGroup": "Chest",
     "instructions": "Start in a high plank position with your hands slightly wider than shoulder-width apart. Lower your body until your chest nearly touches the floor, keeping your core engaged and your back straight. Push your body back up to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": true,
     "supportsAssistance": true,
     "targetedMuscles": {
-      "Pectoralis Major": 0.6,
-      "Triceps Brachii": 0.25,
-      "Deltoid (Anterior)": 0.15
+      "CHEST": 0.6,
+      "TRICEPS": 0.25,
+      "DELTS": 0.15
     },
-    "equipment": "Bodyweight",
+    "equipment": "BODYWEIGHT",
+    "variantOf": "push_up",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25,
     "lowRepThreshold": 8
@@ -103,16 +108,17 @@
     "muscleGroup": "Shoulders",
     "instructions": "Stand with a dumbbell in each hand at your sides. Raise the dumbbells out to the sides until your arms are parallel to the ground, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Deltoid (Lateral)": 0.7,
-      "Trapezius": 0.3
+      "DELTS": 0.7,
+      "TRAPS": 0.3
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "lateral_raise",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -122,17 +128,18 @@
     "muscleGroup": "Back",
     "instructions": "Sit at a lat pulldown machine, grip the bar with an overhand grip, pull the bar down towards your chest while keeping your back straight, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.6,
-      "Biceps Brachii": 0.2,
-      "Trapezius": 0.2
+      "LATS": 0.6,
+      "BICEPS": 0.2,
+      "TRAPS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "lat_pulldown",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -142,16 +149,17 @@
     "muscleGroup": "Arms",
     "instructions": "Stand facing a cable machine with a straight bar attachment. Grip the bar with both hands, palms facing up, and curl the bar towards your shoulders while keeping your elbows close to your body.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "BICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -161,17 +169,18 @@
     "muscleGroup": "Chest",
     "instructions": "Sit on an iso-lateral chest press machine, grip the handles, and press them forward while keeping your elbows slightly bent, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major": 0.6,
-      "Deltoid (Anterior)": 0.2,
-      "Triceps Brachii": 0.2
+      "CHEST": 0.6,
+      "DELTS": 0.2,
+      "TRICEPS": 0.2
     },
-    "equipment": "Plate-Loaded Machine",
+    "equipment": "PLATE_LOADED_MACHINE",
+    "variantOf": "bench_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -181,17 +190,18 @@
     "muscleGroup": "Shoulders",
     "instructions": "Sit on an iso-lateral shoulder press machine, grip the handles, and press them overhead while keeping your elbows slightly bent, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Deltoid (General)": 0.6,
-      "Triceps Brachii": 0.3,
-      "Pectoralis Major (Upper)": 0.1
+      "DELTS": 0.6,
+      "TRICEPS": 0.3,
+      "CHEST": 0.1
     },
-    "equipment": "Plate-Loaded Machine",
+    "equipment": "PLATE_LOADED_MACHINE",
+    "variantOf": "shoulder_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -201,17 +211,18 @@
     "muscleGroup": "Chest",
     "instructions": "Sit on a chest fly machine, grip the handles, and bring them together in front of your chest while keeping your elbows slightly bent, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major": 0.6,
-      "Deltoid (Anterior)": 0.2,
-      "Triceps Brachii": 0.2
+      "CHEST": 0.6,
+      "DELTS": 0.2,
+      "TRICEPS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "chest_fly",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -221,17 +232,18 @@
     "muscleGroup": "Back",
     "instructions": "Stand facing a cable machine with a straight bar attachment at shoulder height. Grip the bar with both hands, arms straight, and pull the bar down towards your thighs while keeping your arms straight.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.6,
-      "Trapezius": 0.2,
-      "Deltoid (General)": 0.2
+      "LATS": 0.6,
+      "TRAPS": 0.2,
+      "DELTS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "lat_pulldown",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -241,16 +253,17 @@
     "muscleGroup": "Forearms",
     "instructions": "Sit on a bench with your forearms resting on your thighs, holding a dumbbell in each hand. Curl the dumbbells upwards by flexing your wrists, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Forearm Flexors": 0.8,
-      "Forearm Extensors": 0.2
+      "FOREARMS": 0.8,
+      "FOREARMS_BACK": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "wrist_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -260,17 +273,18 @@
     "muscleGroup": "Back",
     "instructions": "Hang from a pull-up bar with an overhand grip, pull your body up until your chin is above the bar, then lower yourself back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": true,
     "supportsAssistance": true,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.5,
-      "Biceps Brachii": 0.3,
-      "Trapezius": 0.2
+      "LATS": 0.5,
+      "BICEPS": 0.3,
+      "TRAPS": 0.2
     },
-    "equipment": "None",
+    "equipment": "BODYWEIGHT",
+    "variantOf": "pull_up",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25,
     "lowRepThreshold": 5
@@ -281,17 +295,18 @@
     "muscleGroup": "Back",
     "instructions": "Jump or step up to the top position of a pull-up, then slowly lower yourself down to a dead hang position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": true,
     "supportsAssistance": true,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.5,
-      "Biceps Brachii": 0.3,
-      "Trapezius": 0.2
+      "LATS": 0.5,
+      "BICEPS": 0.3,
+      "TRAPS": 0.2
     },
-    "equipment": "None",
+    "equipment": "BODYWEIGHT",
+    "variantOf": "pull_up",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25,
     "lowRepThreshold": 5
@@ -302,16 +317,17 @@
     "muscleGroup": "Forearms",
     "instructions": "Sit on a bench with your forearms resting on your thighs, holding a dumbbell in each hand with palms facing down. Curl the dumbbells upwards by extending your wrists, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Forearm Extensors": 0.8,
-      "Forearm Flexors": 0.2
+      "FOREARMS_BACK": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "wrist_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -321,16 +337,17 @@
     "muscleGroup": "Shoulders",
     "instructions": "Sit on a bench with a dumbbell in each hand at your sides. Raise the dumbbells out to the sides until your arms are parallel to the ground, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Deltoid (Lateral)": 0.7,
-      "Trapezius": 0.3
+      "DELTS": 0.7,
+      "TRAPS": 0.3
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "lateral_raise",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -340,17 +357,18 @@
     "muscleGroup": "Shoulders",
     "instructions": "Sit on a bench with a dumbbell in each hand at shoulder height. Press the dumbbells overhead until your arms are fully extended, then lower them back to shoulder height.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Deltoid (General)": 0.5,
-      "Triceps Brachii": 0.3,
-      "Pectoralis Major (Upper)": 0.2
+      "DELTS": 0.5,
+      "TRICEPS": 0.3,
+      "CHEST": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "shoulder_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -360,16 +378,17 @@
     "muscleGroup": "Legs",
     "instructions": "Sit on a leg curl machine with your legs straight. Place your ankles under the padded lever, curl your legs down towards your glutes, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Hamstrings": 0.7,
-      "Calves": 0.3
+      "HAMSTRINGS": 0.7,
+      "CALVES": 0.3
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "leg_curl",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -379,16 +398,17 @@
     "muscleGroup": "Legs",
     "instructions": "Sit on a leg extension machine with your legs straight. Place your ankles under the padded lever, extend your legs outwards until they are fully straight, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.8,
-      "Hip Flexors": 0.2
+      "QUADS": 0.8,
+      "ABS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "leg_extension",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -398,16 +418,17 @@
     "muscleGroup": "Shoulders",
     "instructions": "Stand next to a cable machine with the pulley set at the lowest position. Grip the handle with one hand, raise it out to the side until your arm is parallel to the ground, then lower it back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Deltoid (Lateral)": 0.7,
-      "Trapezius": 0.3
+      "DELTS": 0.7,
+      "TRAPS": 0.3
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "lateral_raise",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -417,17 +438,18 @@
     "muscleGroup": "Back",
     "instructions": "Hang from a pull-up bar with an overhand grip, arms fully extended, and hold the position for as long as possible.",
     "tracksReps": false,
-    "tracksduration": true,
+    "tracksDuration": true,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": true,
     "supportsAssistance": true,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.4,
-      "Forearm Muscles": 0.3,
-      "Deltoid (General)": 0.3
+      "LATS": 0.4,
+      "FOREARMS": 0.3,
+      "DELTS": 0.3
     },
-    "equipment": "None",
+    "equipment": "BODYWEIGHT",
+    "variantOf": "pull_up",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25,
     "lowRepThreshold": 8
@@ -438,17 +460,18 @@
     "muscleGroup": "Chest",
     "instructions": "Lie on an incline bench with a barbell at chest level. Grip the barbell and press it upwards until your arms are fully extended, then lower it back down to your chest.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major (Upper)": 0.5,
-      "Triceps Brachii": 0.3,
-      "Deltoid (Anterior)": 0.2
+      "CHEST": 0.5,
+      "TRICEPS": 0.3,
+      "DELTS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bench_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -458,17 +481,18 @@
     "muscleGroup": "Back",
     "instructions": "Sit on an iso-lateral low row machine, grip the handles, and pull them towards your torso while keeping your elbows close to your body, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.6,
-      "Biceps Brachii": 0.2,
-      "Trapezius": 0.2
+      "LATS": 0.6,
+      "BICEPS": 0.2,
+      "TRAPS": 0.2
     },
-    "equipment": "Plate-Loaded Machine",
+    "equipment": "PLATE_LOADED_MACHINE",
+    "variantOf": "row",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -478,17 +502,17 @@
     "muscleGroup": "Shoulders",
     "instructions": "Sit on a reverse fly machine, grip the handles, and pull them out to the sides while keeping your elbows slightly bent, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Deltoid (Posterior)": 0.6,
-      "Trapezius": 0.2,
-      "Rhomboids": 0.2
+      "DELTOIDS_POSTERIOR": 0.6,
+      "TRAPS": 0.4
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "reverse_fly",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -498,16 +522,17 @@
     "muscleGroup": "Arms",
     "instructions": "Sit at a preacher curl bench with a barbell or dumbbells. Rest your arms on the bench and curl the weight towards your shoulders, then lower it back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "BICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -517,17 +542,18 @@
     "muscleGroup": "Legs",
     "instructions": "Stand with feet shoulder-width apart, lower your body by bending your knees and hips, then return to standing position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.4,
-      "Hamstrings": 0.3,
-      "Gluteus Maximus": 0.3
+      "QUADS": 0.4,
+      "HAMSTRINGS": 0.3,
+      "GLUTES": 0.3
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "squat",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5
   },
@@ -537,17 +563,18 @@
     "muscleGroup": "Chest",
     "instructions": "Lie on an incline bench with a dumbbell in each hand at chest level. Grip the dumbbells and press them upwards until your arms are fully extended, then lower them back down to your chest.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major (Upper)": 0.5,
-      "Triceps Brachii": 0.3,
-      "Deltoid (Anterior)": 0.2
+      "CHEST": 0.5,
+      "TRICEPS": 0.3,
+      "DELTS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bench_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -557,17 +584,18 @@
     "muscleGroup": "Back",
     "instructions": "Sit at a rowing machine, grip the handles, and pull them towards your torso while keeping your elbows close to your body, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.6,
-      "Biceps Brachii": 0.2,
-      "Trapezius": 0.2
+      "LATS": 0.6,
+      "BICEPS": 0.2,
+      "TRAPS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "row",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -577,16 +605,17 @@
     "muscleGroup": "Lower Back",
     "instructions": "Lie face down on a reverse hyperextension machine, grip the handles, and lift your legs upwards while keeping your hips pressed against the pad, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": true,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Erector Spinae": 0.6,
-      "Gluteus Maximus": 0.4
+      "LOWER_BACK": 0.6,
+      "GLUTES": 0.4
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "hyperextension",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5,
     "lowRepThreshold": 8
@@ -597,16 +626,16 @@
     "muscleGroup": "Calves",
     "instructions": "Sit on a calf raise machine with your feet on the platform and your knees under the padded lever. Raise your heels by extending your ankles, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Gastrocnemius": 0.6,
-      "Soleus": 0.4
+      "CALVES": 1.0
     },
-    "equipment": "Plate-Loaded Machine",
+    "equipment": "PLATE_LOADED_MACHINE",
+    "variantOf": "calf_raise",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -616,17 +645,18 @@
     "muscleGroup": "Arms",
     "instructions": "Use a dip machine, grip the handles, and lower your body by bending your elbows, then push yourself back up to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": true,
     "supportsAssistance": true,
     "targetedMuscles": {
-      "Triceps Brachii": 0.6,
-      "Pectoralis Major": 0.3,
-      "Deltoid (General)": 0.1
+      "TRICEPS": 0.6,
+      "CHEST": 0.3,
+      "DELTS": 0.1
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "tricep_extension",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5,
     "lowRepThreshold": 5
@@ -637,16 +667,17 @@
     "muscleGroup": "Arms",
     "instructions": "Stand with a barbell in both hands, arms fully extended. Curl the barbell towards your shoulders while keeping your elbows close to your body, then lower it back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "BICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -656,16 +687,17 @@
     "muscleGroup": "Arms",
     "instructions": "Stand with a cable machine set at the lowest position. Grip the handle with one hand, lean back slightly, and curl the handle towards your shoulder while keeping your elbow stationary.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "BICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -675,16 +707,17 @@
     "muscleGroup": "Arms",
     "instructions": "Stand facing away from a cable machine with the pulley set at the highest position. Grip the rope attachment with both hands, extend your arms overhead, then lower the rope behind your head by bending your elbows.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Triceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "TRICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "tricep_extension",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -694,17 +727,18 @@
     "muscleGroup": "Back",
     "instructions": "Stand with a dumbbell in one hand, bend forward at the hips while keeping your back straight, and pull the dumbbell towards your torso while keeping your elbow close to your body.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.5,
-      "Biceps Brachii": 0.3,
-      "Trapezius": 0.2
+      "LATS": 0.5,
+      "BICEPS": 0.3,
+      "TRAPS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "row",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -714,16 +748,17 @@
     "muscleGroup": "Arms",
     "instructions": "Sit on an incline bench with a dumbbell in each hand, arms fully extended. Curl the dumbbells towards your shoulders while keeping your elbows stationary, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "BICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -733,17 +768,18 @@
     "muscleGroup": "Legs",
     "instructions": "Sit on a sled leg press machine with your feet on the platform. Push the platform away by extending your legs, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.5,
-      "Hamstrings": 0.3,
-      "Gluteus Maximus": 0.2
+      "QUADS": 0.5,
+      "HAMSTRINGS": 0.3,
+      "GLUTES": 0.2
     },
-    "equipment": "Plate-Loaded Machine",
+    "equipment": "PLATE_LOADED_MACHINE",
+    "variantOf": "leg_press",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5
   },
@@ -753,16 +789,17 @@
     "muscleGroup": "Arms",
     "instructions": "Sit at a preacher curl bench with a dumbbell in one hand. Rest your arm on the bench and curl the dumbbell towards your shoulder, then lower it back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "BICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -772,16 +809,16 @@
     "muscleGroup": "Calves",
     "instructions": "Sit on a sled machine with your feet on the platform. Raise your heels by extending your ankles, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Gastrocnemius": 0.6,
-      "Soleus": 0.4
+      "CALVES": 1.0
     },
-    "equipment": "Plate-Loaded Machine",
+    "equipment": "PLATE_LOADED_MACHINE",
+    "variantOf": "calf_raise",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -791,17 +828,18 @@
     "muscleGroup": "Legs",
     "instructions": "Stand with feet shoulder-width apart, hold a barbell across the front of your shoulders, lower your body by bending your knees and hips, then return to standing position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.5,
-      "Hamstrings": 0.3,
-      "Gluteus Maximus": 0.2
+      "QUADS": 0.5,
+      "HAMSTRINGS": 0.3,
+      "GLUTES": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "squat",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5
   },
@@ -811,17 +849,18 @@
     "muscleGroup": "Glutes",
     "instructions": "Sit on the ground with your upper back against a bench, roll a barbell over your hips, and thrust your hips upwards until your body is in a straight line from shoulders to knees.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Gluteus Maximus": 0.6,
-      "Hamstrings": 0.3,
-      "Erector Spinae": 0.1
+      "GLUTES": 0.6,
+      "HAMSTRINGS": 0.3,
+      "LOWER_BACK": 0.1
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "hip_thrust",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5
   },
@@ -831,17 +870,18 @@
     "muscleGroup": "Back",
     "instructions": "Stand with feet shoulder-width apart, bend forward at the hips while keeping your back straight, and pull a barbell or dumbbells towards your torso while keeping your elbows close to your body.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.5,
-      "Biceps Brachii": 0.3,
-      "Trapezius": 0.2
+      "LATS": 0.5,
+      "BICEPS": 0.3,
+      "TRAPS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "row",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -851,16 +891,17 @@
     "muscleGroup": "Arms",
     "instructions": "Stand facing a cable machine with a straight bar attachment. Grip the bar with both hands, elbows close to your body, and push the bar down until your arms are fully extended.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Triceps Brachii": 0.7,
-      "Forearm Muscles": 0.3
+      "TRICEPS": 0.7,
+      "FOREARMS": 0.3
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "tricep_extension",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -870,16 +911,17 @@
     "muscleGroup": "Core",
     "instructions": "Sit on a seated crunch machine, grip the handles, and crunch your torso down towards your thighs while keeping your back straight, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Rectus Abdominis": 0.7,
-      "Obliques": 0.3
+      "ABS": 0.7,
+      "OBLIQUES": 0.3
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "crunch",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -889,16 +931,17 @@
     "muscleGroup": "Arms",
     "instructions": "Stand with a dumbbell in each hand, arms fully extended. Curl the dumbbells towards your shoulders while keeping your elbows close to your body, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "BICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -908,17 +951,18 @@
     "muscleGroup": "Back",
     "instructions": "Stand with feet hip-width apart, grip the barbell on the floor, lift it by extending your hips and knees until you are standing upright.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Hamstrings": 0.4,
-      "Gluteus Maximus": 0.3,
-      "Erector Spinae": 0.3
+      "HAMSTRINGS": 0.4,
+      "GLUTES": 0.3,
+      "LOWER_BACK": 0.3
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "deadlift",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5
   },
@@ -928,17 +972,18 @@
     "muscleGroup": "Legs",
     "instructions": "Stand with feet hip-width apart, hold a barbell in front of your thighs, bend forward at the hips while keeping your back straight, and lower the barbell towards the ground, then return to standing position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Hamstrings": 0.5,
-      "Gluteus Maximus": 0.3,
-      "Erector Spinae": 0.2
+      "HAMSTRINGS": 0.5,
+      "GLUTES": 0.3,
+      "LOWER_BACK": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "deadlift",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5
   },
@@ -948,17 +993,18 @@
     "muscleGroup": "Legs",
     "instructions": "Stand a few feet in front of a bench, place one foot on the bench behind you, lower your body by bending your front knee until your thigh is parallel to the ground, then return to standing position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.4,
-      "Hamstrings": 0.3,
-      "Gluteus Maximus": 0.3
+      "QUADS": 0.4,
+      "HAMSTRINGS": 0.3,
+      "GLUTES": 0.3
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "squat",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5
   },
@@ -968,18 +1014,18 @@
     "muscleGroup": "Shoulders",
     "instructions": "Stand facing a cable machine with the pulley set at upper chest height. Grip the rope attachment with both hands, pull the rope towards your face while keeping your elbows high, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Deltoid (Posterior)": 0.4,
-      "Rotator Cuff": 0.4,
-      "Trapezius": 0.1,
-      "Rhomboids": 0.1
+      "DELTOIDS_POSTERIOR": 0.4,
+      "UPPER_BACK": 0.4,
+      "TRAPS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "face_pull",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -989,17 +1035,18 @@
     "muscleGroup": "Legs",
     "instructions": "Sit on a hip adduction machine, place your legs against the padded levers, and squeeze your legs together while keeping your back straight, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Adductors": 0.7,
-      "Quadriceps": 0.2,
-      "Hamstrings": 0.1
+      "ADDUCTORS": 0.7,
+      "QUADS": 0.2,
+      "HAMSTRINGS": 0.1
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "hip_adduction",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1009,16 +1056,17 @@
     "muscleGroup": "Legs",
     "instructions": "Sit on a hip abduction machine, place your legs against the padded levers, and push your legs apart while keeping your back straight, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Gluteus Medius": 0.6,
-      "Abductors": 0.4
+      "GLUTES": 0.6,
+      "ABDUCTORS": 0.4
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "hip_abduction",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1028,17 +1076,18 @@
     "muscleGroup": "Glutes",
     "instructions": "Stand facing a glute kickback machine, place one foot on the padded lever, and extend your leg back while keeping your back straight, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Gluteus Maximus": 0.7,
-      "Hamstrings": 0.2,
-      "Erector Spinae": 0.1
+      "GLUTES": 0.7,
+      "HAMSTRINGS": 0.2,
+      "LOWER_BACK": 0.1
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "glute_kickback",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1048,17 +1097,18 @@
     "muscleGroup": "Chest",
     "instructions": "Sit on a chest press machine, grip the handles, and press them forward while keeping your elbows slightly bent, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major": 0.6,
-      "Deltoid (Anterior)": 0.2,
-      "Triceps Brachii": 0.2
+      "CHEST": 0.6,
+      "DELTS": 0.2,
+      "TRICEPS": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "bench_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1068,17 +1118,18 @@
     "muscleGroup": "Shoulders",
     "instructions": "Sit on a shoulder press machine, grip the handles, and press them overhead while keeping your elbows slightly bent, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Deltoid (General)": 0.6,
-      "Triceps Brachii": 0.3,
-      "Pectoralis Major (Upper)": 0.1
+      "DELTS": 0.6,
+      "TRICEPS": 0.3,
+      "CHEST": 0.1
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "shoulder_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1088,17 +1139,18 @@
     "muscleGroup": "Legs",
     "instructions": "Sit on a leg press machine with your feet on the platform. Push the platform away by extending your legs, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.5,
-      "Hamstrings": 0.3,
-      "Gluteus Maximus": 0.2
+      "QUADS": 0.5,
+      "HAMSTRINGS": 0.3,
+      "GLUTES": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "leg_press",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5
   },
@@ -1108,16 +1160,17 @@
     "muscleGroup": "Forearms",
     "instructions": "Sit on a bench with your forearms resting on your thighs, holding a dumbbell in each hand. Curl the dumbbells upwards by flexing your wrists, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Forearm Flexors": 0.8,
-      "Forearm Extensors": 0.2
+      "FOREARMS": 0.8,
+      "FOREARMS_BACK": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "wrist_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1127,16 +1180,17 @@
     "muscleGroup": "Forearms",
     "instructions": "Sit on a bench with your forearms resting on your thighs, holding a dumbbell in each hand with palms facing down. Curl the dumbbells upwards by extending your wrists, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Forearm Extensors": 0.8,
-      "Forearm Flexors": 0.2
+      "FOREARMS_BACK": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "wrist_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1146,17 +1200,18 @@
     "muscleGroup": "Glutes",
     "instructions": "Lie face down on a hyperextension bench with your hips at the edge. Lower your upper body towards the ground, then raise it back up by contracting your glutes.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": true,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Gluteus Maximus": 0.6,
-      "Hamstrings": 0.3,
-      "Erector Spinae": 0.1
+      "GLUTES": 0.6,
+      "HAMSTRINGS": 0.3,
+      "LOWER_BACK": 0.1
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "hyperextension",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25,
     "lowRepThreshold": 8
@@ -1167,17 +1222,18 @@
     "muscleGroup": "Legs",
     "instructions": "Stand with one foot forward and the other foot back, lower your body by bending your front knee until your thigh is parallel to the ground, then return to standing position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": true,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.4,
-      "Hamstrings": 0.3,
-      "Gluteus Maximus": 0.3
+      "QUADS": 0.4,
+      "HAMSTRINGS": 0.3,
+      "GLUTES": 0.3
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "squat",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5,
     "lowRepThreshold": 8
@@ -1188,16 +1244,17 @@
     "muscleGroup": "Lower Legs",
     "instructions": "Sit on a bench with your feet flat on the ground. Lift your toes upwards while keeping your heels on the ground, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": true,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Tibialis Anterior": 0.8,
-      "Calves": 0.2
+      "TIBIALIS": 0.8,
+      "CALVES": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "tibialis_raise",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5,
     "lowRepThreshold": 8
@@ -1208,17 +1265,18 @@
     "muscleGroup": "Core",
     "instructions": "Stand next to a cable machine with the pulley set at the highest position. Grip the handle with both hands, pull it down and across your body while rotating your torso, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Obliques": 0.6,
-      "Rectus Abdominis": 0.3,
-      "Deltoid (General)": 0.1
+      "OBLIQUES": 0.6,
+      "ABS": 0.3,
+      "DELTS": 0.1
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "woodchopper",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1228,17 +1286,18 @@
     "muscleGroup": "Back",
     "instructions": "Lie face down on a chest-supported row bench, grip the T-bar handle, and pull it towards your torso while keeping your elbows close to your body, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.6,
-      "Biceps Brachii": 0.2,
-      "Trapezius": 0.2
+      "LATS": 0.6,
+      "BICEPS": 0.2,
+      "TRAPS": 0.2
     },
-    "equipment": "Plate-Loaded Machine",
+    "equipment": "PLATE_LOADED_MACHINE",
+    "variantOf": "row",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1248,17 +1307,18 @@
     "muscleGroup": "Shoulders",
     "instructions": "Sit or stand with a barbell or dumbbells at shoulder height, press them overhead until your arms are fully extended, then lower them back to shoulder height.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Deltoid (General)": 0.5,
-      "Triceps Brachii": 0.3,
-      "Pectoralis Major (Upper)": 0.2
+      "DELTS": 0.5,
+      "TRICEPS": 0.3,
+      "CHEST": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "shoulder_press",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1268,16 +1328,17 @@
     "muscleGroup": "Core",
     "instructions": "Stand with a dumbbell in one hand, feet shoulder-width apart. Lean to the side, bringing the dumbbell down towards your knee, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Obliques": 0.7,
-      "Rectus Abdominis": 0.3
+      "OBLIQUES": 0.7,
+      "ABS": 0.3
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "side_bend",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1287,17 +1348,18 @@
     "muscleGroup": "Legs",
     "instructions": "Sit on a horizontal leg press machine with your feet on the platform. Push the platform away by extending your legs, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.5,
-      "Hamstrings": 0.3,
-      "Gluteus Maximus": 0.2
+      "QUADS": 0.5,
+      "HAMSTRINGS": 0.3,
+      "GLUTES": 0.2
     },
-    "equipment": "CableMachine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "leg_press",
     "weightIncrement": 5.0,
     "weightIncrementAlt": 2.5
   },
@@ -1307,16 +1369,17 @@
     "muscleGroup": "Core",
     "instructions": "Stand next to a cable machine with the pulley set at chest height. Grip the handle with both hands, press it away from your chest while keeping your core engaged, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Rectus Abdominis": 0.6,
-      "Obliques": 0.4
+      "ABS": 0.6,
+      "OBLIQUES": 0.4
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "palloff_press",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1326,16 +1389,17 @@
     "muscleGroup": "Legs",
     "instructions": "Sit on an iso-lateral leg extension machine, grip the handles, and extend one leg at a time while keeping your back straight, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Quadriceps": 0.8,
-      "Hip Flexors": 0.2
+      "QUADS": 0.8,
+      "ABS": 0.2
     },
-    "equipment": "Plate-Loaded Machine",
+    "equipment": "PLATE_LOADED_MACHINE",
+    "variantOf": "leg_extension",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1345,17 +1409,18 @@
     "muscleGroup": "Chest",
     "instructions": "Stand facing away from a cable machine with the pulley set at the lowest position. Grip the attachments in each hand, bring your hands together in front of your chest.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major (Upper)": 0.7,
-      "Deltoid (Anterior)": 0.2,
-      "Triceps Brachii": 0.1
+      "CHEST": 0.7,
+      "DELTS": 0.2,
+      "TRICEPS": 0.1
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "chest_fly",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1365,17 +1430,18 @@
     "muscleGroup": "Chest",
     "instructions": "Stand facing away from a cable machine with the pulleys set at chest height. Grip the attachments in each hand, bring your hands together in front of your chest while keeping a slight bend in your elbows, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major": 0.7,
-      "Deltoid (Anterior)": 0.2,
-      "Triceps Brachii": 0.1
+      "CHEST": 0.7,
+      "DELTS": 0.2,
+      "TRICEPS": 0.1
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "chest_fly",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1385,17 +1451,18 @@
     "muscleGroup": "Chest",
     "instructions": "Stand facing away from a cable machine with the pulley set at the highest position. Grip the attachments in each hand, bring your hands together in front of your chest while keeping a slight bend in your elbows, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major (Lower)": 0.7,
-      "Deltoid (Anterior)": 0.2,
-      "Triceps Brachii": 0.1
+      "CHEST": 0.7,
+      "DELTS": 0.2,
+      "TRICEPS": 0.1
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "chest_fly",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1405,16 +1472,17 @@
     "muscleGroup": "Shoulders",
     "instructions": "Stand facing a cable machine with the pulley set at the lowest position. Grip the handle with both hands, shrug your shoulders upwards towards your ears, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Trapezius": 0.8,
-      "Deltoid (Posterior)": 0.2
+      "TRAPS": 0.8,
+      "DELTOIDS_POSTERIOR": 0.2
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "shrugs",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1424,17 +1492,18 @@
     "muscleGroup": "Chest",
     "instructions": "Lie on a flat bench with a dumbbell in each hand, arms extended above your chest. Lower the dumbbells out to the sides while keeping a slight bend in your elbows, then bring them back together above your chest.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Pectoralis Major": 0.7,
-      "Deltoid (Anterior)": 0.2,
-      "Triceps Brachii": 0.1
+      "CHEST": 0.7,
+      "DELTS": 0.2,
+      "TRICEPS": 0.1
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "chest_fly",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1444,16 +1513,17 @@
     "muscleGroup": "Forearms",
     "instructions": "Stand with a barbell behind your back, grip it with both hands, palms facing backwards. Curl the barbell upwards by flexing your wrists, then lower it back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Forearm Flexors": 0.8,
-      "Forearm Extensors": 0.2
+      "FOREARMS": 0.8,
+      "FOREARMS_BACK": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "wrist_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1463,17 +1533,18 @@
     "muscleGroup": "Back",
     "instructions": "Kneel on one knee with the other foot flat on the ground, facing a cable machine with the pulley set at the highest position. Grip the handle with one hand, pull it down towards your shoulder while keeping your elbow close to your body, then return to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Latissimus Dorsi": 0.6,
-      "Biceps Brachii": 0.3,
-      "Trapezius": 0.1
+      "LATS": 0.6,
+      "BICEPS": 0.3,
+      "TRAPS": 0.1
     },
-    "equipment": "Cable Machine",
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "lat_pulldown",
     "weightIncrement": 2.5,
     "weightIncrementAlt": 1.25
   },
@@ -1483,17 +1554,17 @@
     "muscleGroup": "Arms",
     "instructions": "Stand with a dumbbell in each hand, arms fully extended and palms facing your torso. Curl the dumbbells towards your shoulders while keeping your elbows close to your body, then lower them back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Biceps Brachii": 0.6,
-      "Brachialis": 0.3,
-      "Forearm Muscles": 0.1
+      "BICEPS": 0.9,
+      "FOREARMS": 0.1
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1503,17 +1574,17 @@
     "muscleGroup": "Arms",
     "instructions": "Stand with an EZ-bar in both hands, arms fully extended and palms facing down. Curl the bar towards your shoulders while keeping your elbows close to your body, then lower it back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Brachialis": 0.5,
-      "Biceps Brachii": 0.3,
-      "Forearm Extensors": 0.2
+      "BICEPS": 0.8,
+      "FOREARMS_BACK": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1523,54 +1594,17 @@
     "muscleGroup": "Arms",
     "instructions": "Sit on a bench with a dumbbell in one hand, rest your elbow on the inside of your thigh. Curl the dumbbell towards your shoulder while keeping your elbow stationary, then lower it back down.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "BICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Free Weights",
-    "weightIncrement": 1.25,
-    "weightIncrementAlt": 0.5
-  },
-  {
-    "id": "preacher_curl",
-    "name": "Preacher Curl",
-    "muscleGroup": "Arms",
-    "instructions": "Sit at a preacher curl bench with an EZ-bar or dumbbells. Rest your arms on the bench and curl the weight towards your shoulders, then lower it back down.",
-    "tracksReps": true,
-    "tracksduration": false,
-    "tracksDistance": false,
-    "supportsWeight": true,
-    "supportsBodyweight": false,
-    "supportsAssistance": false,
-    "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
-    },
-    "equipment": "Free Weights",
-    "weightIncrement": 1.25,
-    "weightIncrementAlt": 0.5
-  },
-  {
-    "id": "cable_bicep_curl",
-    "name": "Cable Bicep Curl",
-    "muscleGroup": "Arms",
-    "instructions": "Stand facing a cable machine with the pulley set at the lowest position. Grip the handle with one hand, curl it towards your shoulder while keeping your elbow close to your body, then return to the starting position.",
-    "tracksReps": true,
-    "tracksduration": false,
-    "tracksDistance": false,
-    "supportsWeight": true,
-    "supportsBodyweight": false,
-    "supportsAssistance": false,
-    "targetedMuscles": {
-      "Biceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
-    },
-    "equipment": "Cable Machine",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "bicep_curl",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
   },
@@ -1580,17 +1614,246 @@
     "muscleGroup": "Arms",
     "instructions": "Lie on a flat bench with an EZ-bar or dumbbells held above your chest. Lower the weight towards your forehead by bending your elbows, then extend your arms back to the starting position.",
     "tracksReps": true,
-    "tracksduration": false,
+    "tracksDuration": false,
     "tracksDistance": false,
     "supportsWeight": true,
     "supportsBodyweight": false,
     "supportsAssistance": false,
     "targetedMuscles": {
-      "Triceps Brachii": 0.8,
-      "Forearm Muscles": 0.2
+      "TRICEPS": 0.8,
+      "FOREARMS": 0.2
     },
-    "equipment": "Free Weights",
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "tricep_extension",
     "weightIncrement": 1.25,
     "weightIncrementAlt": 0.5
+  },
+  {
+    "id": "trap_bar_deadlift",
+    "name": "Trap Bar Deadlift",
+    "muscleGroup": "Legs",
+    "instructions": "Stand inside a trap bar, grip the handles at your sides, keep your back straight, and drive through your legs to stand up straight.",
+    "tracksReps": true,
+    "tracksDuration": false,
+    "tracksDistance": false,
+    "supportsWeight": true,
+    "supportsBodyweight": false,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "QUADS": 0.35,
+      "HAMSTRINGS": 0.25,
+      "GLUTES": 0.25,
+      "LOWER_BACK": 0.15
+    },
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "deadlift",
+    "weightIncrement": 5.0,
+    "weightIncrementAlt": 2.5
+  },
+  {
+    "id": "hack_squat",
+    "name": "Hack Squat",
+    "muscleGroup": "Legs",
+    "instructions": "Position yourself on a hack squat machine with shoulders against the pads. Lower your hips until thighs are parallel to the footplate, then drive back up.",
+    "tracksReps": true,
+    "tracksDuration": false,
+    "tracksDistance": false,
+    "supportsWeight": true,
+    "supportsBodyweight": false,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "QUADS": 0.7,
+      "HAMSTRINGS": 0.15,
+      "GLUTES": 0.15
+    },
+    "equipment": "PLATE_LOADED_MACHINE",
+    "variantOf": "squat",
+    "weightIncrement": 5.0,
+    "weightIncrementAlt": 2.5
+  },
+  {
+    "id": "lying_leg_curl",
+    "name": "Lying Leg Curl",
+    "muscleGroup": "Legs",
+    "instructions": "Lie face down on a leg curl machine, place the back of your lower legs under the pad, and curl your legs upward towards your glutes.",
+    "tracksReps": true,
+    "tracksDuration": false,
+    "tracksDistance": false,
+    "supportsWeight": true,
+    "supportsBodyweight": false,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "HAMSTRINGS": 0.8,
+      "CALVES": 0.2
+    },
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "leg_curl",
+    "weightIncrement": 2.5,
+    "weightIncrementAlt": 1.25
+  },
+  {
+    "id": "standing_calf_raise",
+    "name": "Standing Calf Raise",
+    "muscleGroup": "Calves",
+    "instructions": "Stand on a calf raise block or machine, lower your heels for a full stretch, then press through the balls of your feet to raise your heels as high as possible.",
+    "tracksReps": true,
+    "tracksDuration": false,
+    "tracksDistance": false,
+    "supportsWeight": true,
+    "supportsBodyweight": true,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "CALVES": 1.0
+    },
+    "equipment": "SMITH_MACHINE",
+    "variantOf": "calf_raise",
+    "weightIncrement": 2.5,
+    "weightIncrementAlt": 1.25
+  },
+  {
+    "id": "hanging_leg_raise",
+    "name": "Hanging Leg Raise",
+    "muscleGroup": "Core",
+    "instructions": "Hang from a pull-up bar, keep your legs straight or slightly bent, and lift your legs up towards your chest using your abs.",
+    "tracksReps": true,
+    "tracksDuration": false,
+    "tracksDistance": false,
+    "supportsWeight": true,
+    "supportsBodyweight": true,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "ABS": 0.8,
+      "OBLIQUES": 0.2
+    },
+    "equipment": "BODYWEIGHT",
+    "variantOf": "leg_raise",
+    "weightIncrement": 2.5,
+    "weightIncrementAlt": 1.25
+  },
+  {
+    "id": "close_grip_lat_pulldown",
+    "name": "Close Grip Lat Pulldown",
+    "muscleGroup": "Back",
+    "instructions": "Attach a close-grip handle to a lat pulldown machine, lean back slightly, and pull the handle down to your upper chest.",
+    "tracksReps": true,
+    "tracksDuration": false,
+    "tracksDistance": false,
+    "supportsWeight": true,
+    "supportsBodyweight": false,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "LATS": 0.6,
+      "BICEPS": 0.25,
+      "TRAPS": 0.15
+    },
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "lat_pulldown",
+    "weightIncrement": 2.5,
+    "weightIncrementAlt": 1.25
+  },
+  {
+    "id": "seated_cable_row",
+    "name": "Seated Cable Row",
+    "muscleGroup": "Back",
+    "instructions": "Sit at a cable rowing station, grip the handle, keep your back straight, and pull the handle to your abdomen while driving your elbows back.",
+    "tracksReps": true,
+    "tracksDuration": false,
+    "tracksDistance": false,
+    "supportsWeight": true,
+    "supportsBodyweight": false,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "LATS": 0.5,
+      "TRAPS": 0.3,
+      "BICEPS": 0.2
+    },
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "row",
+    "weightIncrement": 2.5,
+    "weightIncrementAlt": 1.25
+  },
+  {
+    "id": "wide_grip_seated_cable_row",
+    "name": "Wide Grip Seated Cable Row",
+    "muscleGroup": "Back",
+    "instructions": "Attach a wide bar to a seated cable row station, grip with hands wider than shoulder-width, and pull the bar toward your sternum.",
+    "tracksReps": true,
+    "tracksDuration": false,
+    "tracksDistance": false,
+    "supportsWeight": true,
+    "supportsBodyweight": false,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "TRAPS": 0.4,
+      "LATS": 0.4,
+      "DELTOIDS_POSTERIOR": 0.2
+    },
+    "equipment": "CABLE_MACHINE",
+    "variantOf": "row",
+    "weightIncrement": 2.5,
+    "weightIncrementAlt": 1.25
+  },
+  {
+    "id": "dumbbell_overhead_press",
+    "name": "Dumbbell Overhead Press",
+    "muscleGroup": "Shoulders",
+    "instructions": "Stand or sit with dumbbells at shoulder height, palms facing forward. Press the dumbbells straight up until your arms are fully extended.",
+    "tracksReps": true,
+    "tracksDuration": false,
+    "tracksDistance": false,
+    "supportsWeight": true,
+    "supportsBodyweight": false,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "DELTS": 0.6,
+      "TRICEPS": 0.3,
+      "CHEST": 0.1
+    },
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "shoulder_press",
+    "weightIncrement": 2.0,
+    "weightIncrementAlt": 1.0
+  },
+  {
+    "id": "farmer_carry",
+    "name": "Farmer Carry",
+    "muscleGroup": "Full Body",
+    "instructions": "Pick up a heavy weight in each hand, stand tall with your shoulders back and core tight, and walk for distance or time.",
+    "tracksReps": false,
+    "tracksDuration": true,
+    "tracksDistance": true,
+    "supportsWeight": true,
+    "supportsBodyweight": false,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "TRAPS": 0.4,
+      "FOREARMS": 0.4,
+      "ABS": 0.2
+    },
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "carry",
+    "weightIncrement": 2.5,
+    "weightIncrementAlt": 1.25
+  },
+  {
+    "id": "suitcase_carry",
+    "name": "Suitcase Carry",
+    "muscleGroup": "Core",
+    "instructions": "Hold a heavy weight in only one hand, keep your body upright without leaning to the side, and walk for distance or time.",
+    "tracksReps": false,
+    "tracksDuration": true,
+    "tracksDistance": true,
+    "supportsWeight": true,
+    "supportsBodyweight": false,
+    "supportsAssistance": false,
+    "targetedMuscles": {
+      "OBLIQUES": 0.5,
+      "FOREARMS": 0.3,
+      "ABS": 0.2
+    },
+    "equipment": "FREE_WEIGHTS",
+    "variantOf": "carry",
+    "weightIncrement": 2.5,
+    "weightIncrementAlt": 1.25
   }
 ]
