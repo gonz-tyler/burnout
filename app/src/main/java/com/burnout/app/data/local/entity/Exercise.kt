@@ -2,6 +2,8 @@ package com.burnout.app.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.burnout.app.domain.model.Equipment
+import com.burnout.app.domain.model.Muscle
 import kotlinx.serialization.Serializable
 
 // Direct port of lib/models/exercise.dart. Field names and defaults match
@@ -13,8 +15,9 @@ data class Exercise(
     val name: String,
     val muscleGroup: String,
     val instructions: String,
-    val equipment: String,
-    val targetedMuscles: Map<String, Double>,
+    val equipment: Equipment,
+    val targetedMuscles: Map<Muscle, Double>,
+    val variantOf: String? = null,
     val tracksReps: Boolean = false,
     val tracksDuration: Boolean = false,
     val tracksDistance: Boolean = false,
@@ -23,7 +26,7 @@ data class Exercise(
     val supportsAssistance: Boolean = false,
     val weightIncrement: Double = 2.5,
     val weightIncrementAlt: Double? = null,
-    val lowRepThreshold: Int? = null
+    val lowRepThreshold: Int? = null,
 ) {
     // Cardio (or anything with no weight/bodyweight/assistance relevance)
     // has nothing for the battle-report weight quiz to adjust.
