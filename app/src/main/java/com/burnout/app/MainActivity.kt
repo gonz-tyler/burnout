@@ -198,7 +198,8 @@ class MainActivity : AppCompatActivity() {
                 seedColorInt = ui.seedColor,
                 darkTheme = useDarkTheme,
                 dynamicColor = ui.dynamicColor,
-                paletteStyle = paletteStyle
+                paletteStyle = PaletteStyle.Vibrant
+//                        paletteStyle = paletteStyle
             ) {
                 MainNavigation(
                     workoutViewModel = workoutViewModel,
@@ -308,6 +309,7 @@ fun MainNavigation(
         composable<Settings> {
             SettingsScreen(
                 settingsDataStore = settingsDataStore,
+                workoutViewModel = workoutViewModel,
                 activityContext = activityContext,
                 features = features,
                 onNavigateBack = { navController.popBackStack() }
