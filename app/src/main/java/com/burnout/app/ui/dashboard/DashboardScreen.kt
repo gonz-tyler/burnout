@@ -20,11 +20,14 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.MonitorWeight
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -33,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +53,7 @@ import com.burnout.app.util.UnitSystem
 import com.burnout.app.util.WeightConverter
 import com.burnout.app.ui.viewmodel.WorkoutViewModel
 import com.burnout.app.domain.model.StatsPeriod
+import com.core.designsystem.theme.withExpressiveFlex
 
 /**
  * Port of dashboard_screen.dart. Composes the whole "Home" tab: the floating
@@ -56,7 +61,7 @@ import com.burnout.app.domain.model.StatsPeriod
  * period selector + imbalance warnings, the horizontally-scrolling Pantheon,
  * and the physique tracker (body comp + Grecian ideals).
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DashboardScreen(
     viewModel: WorkoutViewModel,
@@ -134,7 +139,8 @@ fun DashboardScreen(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(end = 12.dp, top = 440.dp)
-                        .rotate(3.72f), // 0.065 rad
+                        .rotate(3.72f)   // 0.065 rad
+                        ,
                 ) {
                     StatBubble(
                         title = stringResource(R.string.tonnage).uppercase(),
@@ -150,11 +156,16 @@ fun DashboardScreen(
                     modifier = Modifier
                         .align(Alignment.TopCenter) // Position Alignment (e.g., TopCenter, Center, etc.)
                         .padding(top = 160.dp)      // Vertical position inside hero container (increase/decrease to move up/down)
+                        .width(280.dp)
+                        .height(260.dp)
+                        .rotate(180f)
+                        .clip(MaterialShapes.Arrow.toShape())
                 ) {
                     VTaperBubble(
                         latest = latest,
-                        // Optional explicit size modifier (e.g. modifier = Modifier.width(220.dp))
-                        modifier = Modifier.width(220.dp).height(260.dp)
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .rotate(180f) // cancels the parent's rotation
                     )
                 }
             }
@@ -169,7 +180,13 @@ fun DashboardScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(stringResource(R.string.muscle_focus), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.muscle_focus),
+                    style = MaterialTheme.typography.titleLarge.withExpressiveFlex(
+                    weight = 800,
+                    width = 140f,
+                    round = 100f
+                ),
+                    fontWeight = FontWeight.Bold)
                 IconButton(onClick = { showMuscleInfo = true }) {
                     Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.about_muscle_analysis))
                 }

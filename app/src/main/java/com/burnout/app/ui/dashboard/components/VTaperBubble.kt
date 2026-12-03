@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import com.burnout.app.R
 import com.burnout.app.data.local.entity.BodyMeasurement
 import com.core.designsystem.theme.AppTheme
+import com.core.designsystem.theme.withExpressiveFlex
 
 /**
  * The big focal "V-Taper ratio" bubble in the dashboard's hero section.
@@ -86,21 +87,22 @@ fun VTaperBubble(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Rounded.AccessibilityNew,
-                    contentDescription = null,
-                    tint = theme.onSecondaryContainer,
-                )
-                Spacer(Modifier.width(8.dp))
+//                Icon(
+//                    imageVector = Icons.Rounded.AccessibilityNew,
+//                    contentDescription = null,
+//                    tint = theme.onSecondaryContainer,
+//                )
+//                Spacer(Modifier.width(8.dp))
                 Text(
                     text = vTaperLabel,
                     color = theme.onSecondaryContainer.copy(alpha = 0.8f),
-                    fontSize = 12.sp,
-                    letterSpacing = 2.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    style = MaterialTheme.typography.labelSmall.withExpressiveFlex(
+                        weight = 800,
+                        width = 70f,
+                        round = 100f)
                 )
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
             DelayedAnimatedNumber(
                 value = ratio,
                 formatter = { "%.2f".format(it) },
@@ -109,7 +111,7 @@ fun VTaperBubble(
                 color = theme.onSecondaryContainer,
                 lineHeight = 64.sp,
             )
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
             Box(
                 modifier = Modifier
                     .background(theme.onSecondaryContainer.copy(alpha = 0.1f), RoundedCornerShape(20.dp))
@@ -118,9 +120,10 @@ fun VTaperBubble(
                 Text(
                     text = rating,
                     color = theme.onSecondaryContainer,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
-                    letterSpacing = 1.5.sp,
+                    style = MaterialTheme.typography.labelSmall.withExpressiveFlex(
+                        weight = 800,
+                        width = 140f,
+                        round = 100f)
                 )
             }
         }
