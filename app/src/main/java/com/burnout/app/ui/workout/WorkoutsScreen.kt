@@ -53,29 +53,37 @@ fun WorkoutsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Column {
-                Button(
-                    onClick = onCreateRoutineClick,
-                    modifier = Modifier.fillMaxWidth().height(64.dp),
-                    shape = CircleShape,
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
-                ) {
-                    Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSecondary)
-                    Spacer(Modifier.width(8.dp))
-                    Text(text = stringResource(R.string.create_new_workout), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.onSecondary)
-                }
-
-                Spacer(Modifier.height(16.dp))
-
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // Primary action -> Filled Button (uses primary / onPrimary by default)
                 Button(
                     onClick = onStartEmptyWorkoutClick,
-                    modifier = Modifier.fillMaxWidth().height(64.dp),
-                    shape = CircleShape,
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding
                 ) {
-                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                    Spacer(Modifier.width(8.dp))
-                    Text(text = stringResource(R.string.start_empty_workout), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                    Icon(
+                        imageVector = Icons.Rounded.PlayArrow,
+                        contentDescription = null,
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
+                    )
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                    Text(text = stringResource(R.string.start_empty_workout))
+                }
+
+                // Secondary action -> FilledTonalButton (uses secondaryContainer / onSecondaryContainer by default)
+                FilledTonalButton(
+                    onClick = onCreateRoutineClick,
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Add,
+                        contentDescription = null,
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
+                    )
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                    Text(text = stringResource(R.string.create_new_workout))
                 }
             }
         }
@@ -182,14 +190,16 @@ private fun RoutineCard(
 
             Button(
                 onClick = onStartClick,
-                modifier = Modifier.align(Alignment.End).height(44.dp),
-                shape = RoundedCornerShape(22.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                contentPadding = PaddingValues(horizontal = 20.dp)
+                shape = CircleShape,
+                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                modifier = Modifier.align(Alignment.End)
             ) {
-                Icon(imageVector = Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                Spacer(Modifier.width(8.dp))
-                Text(text = stringResource(R.string.action_start), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Icon(
+                    imageVector = Icons.Rounded.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(ButtonDefaults.IconSize),)
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                Text(text = stringResource(R.string.action_start))
             }
         }
     }
