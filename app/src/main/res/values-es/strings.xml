@@ -45,6 +45,7 @@
     <string name="reps_label">Reps</string>
     <string name="weight_kg_label">Peso (kg)</string>
     <string name="delete_set_description">Eliminar serie</string>
+    <string name="delete_set">Eliminar serie</string>
 
     <!-- Exercise Picker -->
     <string name="select_exercises">Seleccionar ejercicios</string>
@@ -102,9 +103,9 @@
     <string name="rate_app">Valorar la app</string>
     <string name="buy_coffee">Invitar a un café</string>
     <string name="made_with_love">Hecho con amor</string>
-    <string name="app_description">Tu compañero para el seguimiento de la sobrecarga progresiva.</string>
+    <string name="app_description">Tu compañero para el seguimiento de la sobrecarga progresiva</string>
     <string name="coming_soon">Próximamente</string>
-    <string name="feature_available_in_future">La función %1$s estará disponible en una próxima actualización.</string>
+    <string name="feature_available_in_future">La función %1$s estará disponible en una próxima actualización</string>
 
     <!-- Settings Screen -->
     <string name="language">Idioma</string>
@@ -120,10 +121,10 @@
     <string name="metric">Métrico (kg, km)</string>
     <string name="imperial">Imperial (lbs, millas)</string>
     <string name="gender">Género</string>
-    <string name="gender_info">Esto nos ayuda a calcular resultados más precisos.</string>
+    <string name="gender_info">Esto nos ayuda a calcular resultados más precisos</string>
     <string name="male">Hombre</string>
     <string name="female">Mujer</string>
-    <string name="weekly_goal">\Objetivo semanal de entrenamiento</string>
+    <string name="weekly_goal">Objetivo semanal de entrenamiento</string>
     <string name="day_goal">¿Cuántos días a la semana tienes pensado entrenar?</string>
     <string name="data_and_privacy">Datos y privacidad</string>
     <string name="export_data">Exportar datos</string>
