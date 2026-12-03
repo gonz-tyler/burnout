@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Scale
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material3.HorizontalDivider
@@ -26,7 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.burnout.app.R
 import com.burnout.app.data.local.entity.BodyMeasurement
-import com.burnout.app.domain.model.Style
 import com.core.designsystem.theme.AppTheme
 import com.burnout.app.util.UnitSystem
 import com.burnout.app.util.WeightConverter
@@ -74,6 +74,27 @@ fun BodyCompCard(
             .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(AppTheme.radiusL))
             .padding(20.dp),
     ) {
+        if (latest?.source == "HEALTH_CONNECT") {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(bottom = 12.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Favorite,
+                    contentDescription = "Synced from Health Connect",
+                    tint = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.height(14.dp)
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = "Health Connect",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceAround,

@@ -35,10 +35,17 @@ import com.burnout.app.domain.model.Persona
 import com.burnout.app.domain.model.Sex
 import com.burnout.app.domain.model.Style
 import com.burnout.app.domain.notification.WorkManagerScheduler
+import com.core.designsystem.components.ChoiceOption
 import com.core.designsystem.components.ModernTimePickerDialog
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.health.connect.client.PermissionController
+import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.BodyFatRecord
+import androidx.health.connect.client.records.WeightRecord
+import com.burnout.app.ui.viewmodel.WorkoutViewModel
+import com.core.designsystem.components.SegmentedSettingRow
 import kotlinx.coroutines.launch
 
-data class ChoiceOption<T>(val value: T, val label: String)
 
 @SuppressLint("LocalContextGetResourceValueCall")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -47,7 +54,8 @@ fun SettingsScreen(
     settingsDataStore: SettingsDataStore,
     activityContext: Context,
     onNavigateBack: () -> Unit,
-    features: FeatureToggles
+    features: FeatureToggles,
+    workoutViewModel: WorkoutViewModel? = null,
 ) {
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -146,7 +154,7 @@ fun SettingsScreen(
                 ) {
                     SettingsContainer {
                         SegmentedSettingRow(
-                            title = stringResource(R.string.appearance),
+                            title = "",
                             options = listOf(
                                 ChoiceOption("system", stringResource(R.string.system_default)),
                                 ChoiceOption("light", stringResource(R.string.light_mode)),
@@ -365,6 +373,100 @@ fun SettingsScreen(
                                             color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                                             fontWeight = FontWeight.Bold
                                         )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // --- Health Connect Integration ---
+            item {
+                SettingsSection(
+                    title = "HEALTH CONNECT",
+                    icon = Icons.Rounded.Favorite
+                ) {
+                    SettingsContainer {
+                        Column {
+                            val isAvailable = remember { workoutViewModel?.isHealthConnectAvailable() ?: false }
+                            val healthConnectSyncEnabled by settingsDataStore.healthConnectSyncEnabled.collectAsState(initial = false)
+
+                            val permissions = remember {
+                                setOf(
+                                    HealthPermission.getReadPermission(WeightRecord::class),
+                                    HealthPermission.getReadPermission(BodyFatRecord::class)
+                                )
+                            }
+                            val permissionContract = PermissionController.createRequestPermissionResultContract()
+                            val launcher = rememberLauncherForActivityResult(permissionContract) { granted ->
+                                if (granted.containsAll(permissions)) {
+                                    workoutViewModel?.setHealthConnectSyncEnabled(true)
+                                    Toast.makeText(context, "Health Connect permissions granted", Toast.LENGTH_SHORT).show()
+                                } else {
+                                    workoutViewModel?.setHealthConnectSyncEnabled(false)
+                                    Toast.makeText(context, "Health Connect permissions denied", Toast.LENGTH_SHORT).show()
+                                }
+                            }
+
+                            ToggleOption(
+                                title = "Sync Weight & Body Fat",
+                                subtitle = if (!isAvailable) {
+                                    "Health Connect is not available on this device"
+                                } else if (healthConnectSyncEnabled) {
+                                    "Automatically syncing weight & body fat percentage"
+                                } else {
+                                    "Import weight & body fat percentage from Health Connect"
+                                },
+                                checked = healthConnectSyncEnabled && isAvailable,
+                                onCheckedChange = { enabled ->
+                                    if (!isAvailable) {
+                                        Toast.makeText(context, "Health Connect is not available", Toast.LENGTH_SHORT).show()
+                                        return@ToggleOption
+                                    }
+                                    if (enabled) {
+                                        coroutineScope.launch {
+                                            val hasPerms = workoutViewModel?.hasHealthConnectPermissions() ?: false
+                                            if (hasPerms) {
+                                                workoutViewModel?.setHealthConnectSyncEnabled(true)
+                                            } else {
+                                                launcher.launch(permissions)
+                                            }
+                                        }
+                                    } else {
+                                        workoutViewModel?.setHealthConnectSyncEnabled(false)
+                                    }
+                                }
+                            )
+
+                            if (healthConnectSyncEnabled && isAvailable) {
+                                HorizontalDivider()
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = "Sync Now",
+                                            style = MaterialTheme.typography.bodyLarge,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                        Text(
+                                            text = "Fetch latest data from Health Connect",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    FilledTonalButton(
+                                        onClick = {
+                                            workoutViewModel?.syncHealthConnectData()
+                                            Toast.makeText(context, "Synced with Health Connect", Toast.LENGTH_SHORT).show()
+                                        }
+                                    ) {
+                                        Text("Sync")
                                     }
                                 }
                             }
@@ -607,55 +709,6 @@ fun SettingsScreen(
                 showTimePicker = false
             }
         )
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun <T> SegmentedSettingRow(
-    title: String,
-    description: String? = null,
-    options: List<ChoiceOption<T>>,
-    selected: T,
-    onSelect: (T) -> Unit
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-    ) {
-        if (title.isNotEmpty()) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
-        if (description != null) {
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp, bottom = 8.dp)
-            )
-        } else if (title.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
-        SingleChoiceSegmentedButtonRow(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            options.forEachIndexed { index, option ->
-                SegmentedButton(
-                    selected = option.value == selected,
-                    onClick = { onSelect(option.value) },
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size)
-                ) {
-                    Text(text = option.label)
-                }
-            }
-        }
     }
 }
 

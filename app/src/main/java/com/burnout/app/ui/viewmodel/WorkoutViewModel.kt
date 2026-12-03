@@ -55,11 +55,15 @@ data class WorkoutUiState(
 class WorkoutViewModel @Inject constructor(
     private val workoutRepository: WorkoutRepository,
     private val settingsDataStore: SettingsDataStore,
-    private val streakService: StreakService
+    private val streakService: StreakService,
+    private val healthConnectService: com.burnout.app.domain.service.HealthConnectService,
+    val progressionService: com.burnout.app.domain.service.ProgressionService
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(WorkoutUiState())
     val uiState: StateFlow<WorkoutUiState> = _uiState.asStateFlow()
+
+    val healthConnectSyncEnabled: Flow<Boolean> = settingsDataStore.healthConnectSyncEnabled
 
     private val streakFlow: Flow<Int> = combine(
         workoutRepository.observeWorkoutSessions(),
@@ -80,6 +84,11 @@ class WorkoutViewModel @Inject constructor(
 
     init {
         loadData()
+        viewModelScope.launch {
+            if (settingsDataStore.healthConnectSyncEnabled.first()) {
+                syncHealthConnectData()
+            }
+        }
     }
 
     private fun loadData() {
@@ -131,6 +140,45 @@ class WorkoutViewModel @Inject constructor(
             val updated = (uiState.value.measurements + measurement).sortedBy { it.date }
             _uiState.update { it.copy(measurements = updated) }
         }
+    }
+
+    fun syncHealthConnectData() {
+        viewModelScope.launch {
+            workoutRepository.syncHealthConnectMeasurements(healthConnectService)
+            val updated = workoutRepository.getBodyMeasurements().sortedBy { it.date }
+            _uiState.update { it.copy(measurements = updated) }
+        }
+    }
+
+    fun setHealthConnectSyncEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsDataStore.setHealthConnectSyncEnabled(enabled)
+            if (enabled) {
+                syncHealthConnectData()
+            }
+        }
+    }
+
+    fun isHealthConnectAvailable(): Boolean = healthConnectService.isSdkAvailable()
+    suspend fun hasHealthConnectPermissions(): Boolean = healthConnectService.hasAllPermissions()
+
+    suspend fun getExerciseProgression(exerciseId: String): UserExerciseProgression? =
+        workoutRepository.getExerciseProgression(exerciseId)
+
+    fun saveExerciseProgression(progression: UserExerciseProgression) {
+        viewModelScope.launch {
+            workoutRepository.saveExerciseProgression(progression)
+        }
+    }
+
+    suspend fun resolveMinStepKg(exercise: Exercise): Double {
+        val progression = getExerciseProgression(exercise.id)
+        val userEquipStep = settingsDataStore.getEquipmentStep(exercise.equipment).first()
+        return com.burnout.app.domain.service.ProgressionService.resolveMinStepKg(
+            exerciseOverrideStepKg = progression?.stepOverrideKg,
+            userEquipmentStepKg = userEquipStep,
+            equipment = exercise.equipment
+        )
     }
 
     fun reorderRoutines(oldIndex: Int, newIndex: Int) {

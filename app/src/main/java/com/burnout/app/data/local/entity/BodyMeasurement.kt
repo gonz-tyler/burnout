@@ -1,10 +1,8 @@
 package com.burnout.app.data.local.entity
 
-import android.health.connect.datatypes.units.Percentage
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-// Full port of body_measurement.dart — no longer a placeholder.
 @Entity(tableName = "body_measurements")
 data class BodyMeasurement(
     @PrimaryKey val id: String,
@@ -26,7 +24,7 @@ data class BodyMeasurement(
     val leftCalf: Double? = null,
     val rightCalf: Double? = null,
     val wristSize: Double? = null,
-    val glutes: Double? = null
-) {
-
-}
+    val glutes: Double? = null,
+    val source: String = "MANUAL",
+    val healthConnectId: String? = null,
+)

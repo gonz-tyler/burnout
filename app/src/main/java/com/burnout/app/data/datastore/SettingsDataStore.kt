@@ -88,6 +88,7 @@ class SettingsDataStore @Inject constructor(
         val WEEKLY_GOAL = intPreferencesKey("weekly_goal")
         val REMINDER_TIME = stringPreferencesKey("reminder_time")
         val NOTIFICATIONS_ENABLED = booleanPreferencesKey("notifications_enabled")
+        val HEALTH_CONNECT_SYNC = booleanPreferencesKey("health_connect_sync")
 
         val STREAK_STATE = stringPreferencesKey("streak_state")
     }
@@ -178,6 +179,7 @@ class SettingsDataStore @Inject constructor(
     val weeklyGoal: Flow<Int> = prefs.map { it[Keys.WEEKLY_GOAL] ?: 3 }
     val reminderTime: Flow<String> = prefs.map { it[Keys.REMINDER_TIME] ?: "09:00" }
     val notificationsEnabled: Flow<Boolean> = prefs.map { it[Keys.NOTIFICATIONS_ENABLED] ?: true }
+    val healthConnectSyncEnabled: Flow<Boolean> = prefs.map { it[Keys.HEALTH_CONNECT_SYNC] ?: false }
 
     val streakState: Flow<StreakState> = prefs.map {
         it[Keys.STREAK_STATE]?.let(StreakStateJson::decode) ?: StreakState()
@@ -222,6 +224,23 @@ class SettingsDataStore @Inject constructor(
     suspend fun setWeeklyGoal(days: Int) { context.dataStore.edit { it[Keys.WEEKLY_GOAL] = days } }
     suspend fun setReminderTime(time: String) { context.dataStore.edit { it[Keys.REMINDER_TIME] = time } }
     suspend fun setNotificationsEnabled(enabled: Boolean) { context.dataStore.edit { it[Keys.NOTIFICATIONS_ENABLED] = enabled } }
+    suspend fun setHealthConnectSyncEnabled(enabled: Boolean) { context.dataStore.edit { it[Keys.HEALTH_CONNECT_SYNC] = enabled } }
+
+    fun getEquipmentStep(equipment: com.burnout.app.domain.model.Equipment): Flow<Double?> = prefs.map {
+        val key = androidx.datastore.preferences.core.doublePreferencesKey("equip_step_${equipment.name}")
+        it[key]
+    }.distinctUntilChanged()
+
+    suspend fun setEquipmentStep(equipment: com.burnout.app.domain.model.Equipment, stepKg: Double?) {
+        val key = androidx.datastore.preferences.core.doublePreferencesKey("equip_step_${equipment.name}")
+        context.dataStore.edit {
+            if (stepKg != null && stepKg > 0.0) {
+                it[key] = stepKg
+            } else {
+                it.remove(key)
+            }
+        }
+    }
 
     suspend fun updateStreakState(transform: (StreakState) -> StreakState) {
         context.dataStore.edit { prefs ->
