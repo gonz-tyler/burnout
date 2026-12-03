@@ -14,13 +14,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,6 +33,12 @@ import com.burnout.app.ui.profile.components.GodCard
 import com.burnout.app.ui.viewmodel.WorkoutViewModel
 import com.burnout.app.util.UnitSystem
 import com.burnout.app.util.WeightConverter
+import com.core.designsystem.components.GroupedActionRow
+import com.core.designsystem.components.HorizontalGroupedShape
+import com.core.designsystem.components.StatTile
+import com.core.designsystem.components.rememberGroupedRowShape
+import com.core.designsystem.theme.AppTheme
+import com.core.designsystem.theme.withExpressiveFlex
 
 /**
  * Profile tab. Shared "suite skeleton":
@@ -40,18 +47,65 @@ import com.burnout.app.util.WeightConverter
  *   3. Quick actions        (same pattern in every app)
  * followed by the support / app-info footer.
  */
+
+private data class QuickActionItem(
+    val title: String,
+    val subtitle: String,
+    val icon: ImageVector,
+    val iconColor: Color,
+    val containerColor: Color,
+    val onClick: () -> Unit,
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ProfileScreen(
-    workoutViewModel: com.burnout.app.ui.viewmodel.WorkoutViewModel,
-    onNavigateToHistory: () -> kotlin.Unit,
-    onNavigateToStrengthProgress: () -> kotlin.Unit,
-    onNavigateToSettings: () -> kotlin.Unit,
+    workoutViewModel: WorkoutViewModel,
+    onNavigateToHistory: () -> Unit,
+    onNavigateToStrengthProgress: () -> Unit,
+    onNavigateToSettings: () -> Unit,
     onOpenStrengthLevel: () -> Unit,
-    features: com.burnout.app.data.datastore.FeatureToggles,
-    unitSystem: kotlin.String,
-    bottomPadding: androidx.compose.ui.unit.Dp = 0.dp,
+    features: FeatureToggles,
+    unitSystem: String,
+    bottomPadding: Dp = 0.dp,
 ) {
     val uiState by workoutViewModel.uiState.collectAsState()
+
+    val colors = MaterialTheme.colorScheme
+
+    val quickActions = remember(
+        colors,
+        onNavigateToHistory,
+        onNavigateToStrengthProgress,
+        onNavigateToSettings,
+    ) {
+        listOf(
+            QuickActionItem(
+                title = "Workout history",
+                subtitle = "View your past workout sessions",
+                icon = Icons.Rounded.History,
+                iconColor = colors.primary,
+                containerColor = colors.primaryContainer,
+                onClick = onNavigateToHistory,
+            ),
+            QuickActionItem(
+                title = "Strength progress",
+                subtitle = "Track every lift over time",
+                icon = Icons.AutoMirrored.Rounded.TrendingUp,
+                iconColor = colors.secondary,
+                containerColor = colors.secondaryContainer,
+                onClick = onNavigateToStrengthProgress,
+            ),
+            QuickActionItem(
+                title = "Settings",
+                subtitle = "Customize appearance, reminders, and data",
+                icon = Icons.Rounded.Settings,
+                iconColor = colors.tertiary,
+                containerColor = colors.tertiaryContainer,
+                onClick = onNavigateToSettings,
+            ),
+        )
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -59,71 +113,126 @@ fun ProfileScreen(
             start = 16.dp,
             end = 16.dp,
             top = 16.dp,
-            bottom = 16.dp + bottomPadding
+            bottom = 16.dp + bottomPadding,
         ),
-        verticalArrangement = Arrangement.spacedBy(24.dp)
+        verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         // --- 1. STAT CARD ---
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(28.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                shape = RoundedCornerShape(AppTheme.radiusXL),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                ),
             ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(56.dp)
-                                .background(MaterialTheme.colorScheme.primary, CircleShape),
-                            contentAlignment = Alignment.Center
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(18.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            modifier = Modifier.weight(1f),
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Person,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimary,
-                                modifier = Modifier.size(28.dp)
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(54.dp)
+                                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Person,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(28.dp),
+                                )
+                            }
+
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = stringResource(R.string.your_progress),
+                                    style = MaterialTheme.typography.titleLarge.withExpressiveFlex(
+                                        weight = 750,
+                                        width = 115f,
+                                        round = 100f,
+                                    ),
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    text = stringResource(R.string.keep_progressing),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
-                        Spacer(Modifier.width(16.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.your_progress),
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold
+                    }
+
+                    val stats = remember(
+                        uiState.routines.size,
+                        uiState.completedLaborCount,
+                        uiState.workoutSessions.size,
+                        features.labors,
+                    ) {
+                        buildList {
+                            add(
+                                Triple(
+                                    uiState.routines.size.toString(),
+                                    R.string.total_workouts,
+                                    Icons.AutoMirrored.Rounded.ListAlt,
+                                ),
                             )
-                            Text(
-                                text = stringResource(R.string.keep_progressing),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            if (features.labors) {
+                                add(
+                                    Triple(
+                                        "${uiState.completedLaborCount}/${LaborsService.TOTAL_LABOR_COUNT}",
+                                        R.string.labors_label,
+                                        Icons.Rounded.Shield,
+                                    ),
+                                )
+                            }
+                            add(
+                                Triple(
+                                    uiState.workoutSessions.size.toString(),
+                                    R.string.total_completions,
+                                    Icons.Rounded.CheckCircle,
+                                ),
                             )
                         }
                     }
-                    Spacer(Modifier.height(20.dp))
+
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Max),
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
-                        StatItem(
-                            modifier = Modifier.weight(1f),
-                            label = stringResource(R.string.total_workouts),
-                            value = uiState.routines.size.toString(),
-                            icon = Icons.AutoMirrored.Rounded.ListAlt
-                        )
-                        if (features.labors) {
-                            StatItem(
+                        stats.forEachIndexed { index, (value, labelRes, icon) ->
+                            StatTile(
                                 modifier = Modifier.weight(1f),
-                                label = stringResource(R.string.labors_label),
-                                value = "${uiState.completedLaborCount}/${LaborsService.TOTAL_LABOR_COUNT}",
-                                icon = Icons.Rounded.Shield
+                                label = stringResource(labelRes),
+                                value = value,
+                                icon = icon,
+                                shape = HorizontalGroupedShape(
+                                    index = index,
+                                    count = stats.size,
+                                    outerRadius = 32.dp,
+                                    innerRadius = 8.dp,
+                                ),
                             )
                         }
-                        StatItem(
-                            modifier = Modifier.weight(1f),
-                            label = stringResource(R.string.total_completions),
-                            value = uiState.workoutSessions.size.toString(),
-                            icon = Icons.Rounded.CheckCircle
-                        )
                     }
                 }
             }
@@ -143,41 +252,79 @@ fun ProfileScreen(
 
         // --- 3. QUICK ACTIONS ---
         item {
-            Text(
-                text = stringResource(R.string.quick_actions),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(Modifier.height(12.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                ActionCard(
-                    title = stringResource(R.string.workout_history),
-                    subtitle = stringResource(R.string.view_completed_sessions),
-                    icon = Icons.Rounded.History,
-                    iconColor = MaterialTheme.colorScheme.tertiary,
-                    onClick = onNavigateToHistory
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.quick_actions),
+                    style = MaterialTheme.typography.titleLarge.withExpressiveFlex(
+                        weight = 750,
+                        width = 115f,
+                        round = 100f,
+                    ),
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(horizontal = 4.dp),
                 )
-                // New strings: strength_progress, strength_progress_subtitle
-                ActionCard(
-                    title = stringResource(R.string.strength_progress),
-                    subtitle = stringResource(R.string.strength_progress_subtitle),
-                    icon = Icons.AutoMirrored.Rounded.TrendingUp,
-                    iconColor = MaterialTheme.colorScheme.primary,
-                    onClick = onNavigateToStrengthProgress
-                )
-                ActionCard(
-                    title = stringResource(R.string.settings),
-                    subtitle = stringResource(R.string.customize_preferences),
-                    icon = Icons.Rounded.Settings,
-                    iconColor = MaterialTheme.colorScheme.secondary,
-                    onClick = onNavigateToSettings
-                )
+
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    val localizedActions = listOf(
+                        QuickActionItem(
+                            title = stringResource(R.string.workout_history),
+                            subtitle = stringResource(R.string.view_completed_sessions),
+                            icon = Icons.Rounded.History,
+                            iconColor = colors.primary,
+                            containerColor = colors.primaryContainer,
+                            onClick = onNavigateToHistory,
+                        ),
+                        QuickActionItem(
+                            title = stringResource(R.string.strength_progress),
+                            subtitle = stringResource(R.string.strength_progress_subtitle),
+                            icon = Icons.AutoMirrored.Rounded.TrendingUp,
+                            iconColor = colors.secondary,
+                            containerColor = colors.secondaryContainer,
+                            onClick = onNavigateToStrengthProgress,
+                        ),
+                        QuickActionItem(
+                            title = stringResource(R.string.settings),
+                            subtitle = stringResource(R.string.customize_preferences),
+                            icon = Icons.Rounded.Settings,
+                            iconColor = colors.tertiary,
+                            containerColor = colors.tertiaryContainer,
+                            onClick = onNavigateToSettings,
+                        ),
+                    )
+
+                    localizedActions.forEachIndexed { index, action ->
+                        val shape = rememberGroupedRowShape(
+                            index = index,
+                            count = localizedActions.size,
+                            outerRadius = AppTheme.radiusXL,
+                            innerRadius = 6.dp,
+                        )
+                        val iconShape = MaterialShapes.Cookie9Sided.toShape()
+
+                        GroupedActionRow(
+                            title = action.title,
+                            subtitle = action.subtitle,
+                            icon = action.icon,
+                            iconColor = action.iconColor,
+                            iconShape = iconShape,
+                            containerColor = action.containerColor,
+                            shape = shape,
+                            onClick = action.onClick,
+                        )
+                    }
+                }
             }
         }
     }
 }
 
-/** Horizontally-scrolling PR cards, moved over from the dashboard unchanged. */
 @Composable
 private fun PantheonSection(
     gods: String,
@@ -196,8 +343,12 @@ private fun PantheonSection(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     stringResource(R.string.pantheon),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.titleLarge.withExpressiveFlex(
+                        weight = 800,
+                        width = 140f,
+                        round = 100f,
+                    ),
+                    fontWeight = FontWeight.Bold,
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
@@ -206,12 +357,14 @@ private fun PantheonSection(
                     fontSize = 13.sp,
                 )
             }
-            IconButton(onClick = onOpenStrengthLevel) {
-                Icon(
-                    imageVector = Icons.Rounded.ChevronRight,
-                    contentDescription = stringResource(R.string.legendary_feats_title),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            FilledTonalIconButton(
+                onClick = onOpenStrengthLevel,
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                ),
+            ) {
+                Icon(Icons.Rounded.ChevronRight, contentDescription = stringResource(R.string.legendary_feats_title))
             }
         }
         Spacer(Modifier.height(12.dp))
@@ -234,81 +387,6 @@ private fun PantheonSection(
                     onTap = onOpenStrengthLevel,
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun StatItem(
-    modifier: Modifier = Modifier,
-    label: String,
-    value: String,
-    icon: ImageVector
-) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(24.dp))
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = value,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
-    }
-}
-
-@Composable
-private fun ActionCard(
-    title: String,
-    subtitle: String,
-    icon: ImageVector,
-    iconColor: Color,
-    onClick: () -> Unit
-) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .background(iconColor.copy(alpha = 0.15f), RoundedCornerShape(16.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(imageVector = icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(22.dp))
-            }
-            Spacer(Modifier.width(16.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Icon(
-                imageVector = Icons.Rounded.ChevronRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }
