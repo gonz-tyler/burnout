@@ -59,6 +59,34 @@ class ActiveWorkoutViewModel : ViewModel() {
         )
     }
 
+    fun applyWorkingWeightAndWarmups(
+        exerciseIndex: Int,
+        workingWeightKg: Double,
+        minStepKg: Double
+    ) {
+        _uiState.update { state ->
+            val exercises = state.liveExercises.toMutableList()
+            if (exerciseIndex !in exercises.indices) return@update state
+
+            val currentEx = exercises[exerciseIndex]
+            val warmupWeight = com.burnout.app.domain.service.ProgressionService.calculateWarmupWeight(workingWeightKg, minStepKg)
+
+            val updatedSets = currentEx.plannedSets.map { set ->
+                when (set.setType) {
+                    SetType.WARMUP -> set.copy(targetWeight = warmupWeight)
+                    SetType.NORMAL, SetType.DROPSET, SetType.FAILURE -> {
+                        if (set.targetWeight == null || set.targetWeight == 0.0) {
+                            set.copy(targetWeight = workingWeightKg)
+                        } else set
+                    }
+                }
+            }
+
+            exercises[exerciseIndex] = currentEx.copy(plannedSets = updatedSets)
+            state.copy(liveExercises = exercises)
+        }
+    }
+
     private fun getSetKey(exerciseId: String, setIndex: Int): String = "e${exerciseId}s$setIndex"
 
     fun getWeightModeForExercise(exercise: Exercise): WeightMode {
@@ -232,7 +260,9 @@ class ActiveWorkoutViewModel : ViewModel() {
                         PerformedSet(
                             setType = plannedSet.setType,
                             reps = plannedSet.targetReps?.toIntOrNull(),
-                            weight = plannedSet.targetWeight
+                            weight = plannedSet.targetWeight,
+                            durationInSeconds = plannedSet.targetDurationInSeconds,
+                            distanceInKilometers = plannedSet.targetDistanceInMeters?.let { (it / 1000.0).toInt().coerceAtLeast(1) }
                         )
                     )
                 }
@@ -257,5 +287,9 @@ class ActiveWorkoutViewModel : ViewModel() {
 
     fun clearSession() {
         _uiState.update { ActiveWorkoutUiState() }
+    }
+
+    fun reorderExercises(reordered: List<RoutineExercise>) {
+        _uiState.update { state -> state.copy(liveExercises = reordered) }
     }
 }

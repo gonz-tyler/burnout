@@ -7,9 +7,10 @@ data class ExerciseResult(
     val exerciseName: String,
     val weightUsed: Double,
     val isPr: Boolean,
-    var difficultyRating: Int = 4, // 1 (Too Light) to 5 (Failed); default "Good"
+    var difficultyRating: Int = 4, // 1 (Easy), 3 (Good), 4 (Hard), 5 (Fail)
     var nextWeight: Double,
     val weightMode: WeightMode = WeightMode.WEIGHTED,
     val repsAchieved: Int = 0,
-    var nextTargetReps: Int? = null
+    var nextTargetReps: Int? = null,
+    var canOfferEasyAndGood: Boolean = true
 )

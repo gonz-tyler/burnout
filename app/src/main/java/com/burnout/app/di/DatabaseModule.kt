@@ -17,7 +17,9 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
-        Room.databaseBuilder(context, AppDatabase::class.java, "burnout.db").build()
+        Room.databaseBuilder(context, AppDatabase::class.java, "burnout.db")
+            .fallbackToDestructiveMigration(dropAllTables = true)
+            .build()
 
     @Provides
     fun provideExerciseDao(db: AppDatabase) = db.exerciseDao()
@@ -33,4 +35,7 @@ object DatabaseModule {
 
     @Provides
     fun provideWorkoutSessionDao(db: AppDatabase) = db.workoutSessionDao()
+
+    @Provides
+    fun provideUserExerciseProgressionDao(db: AppDatabase) = db.userExerciseProgressionDao()
 }

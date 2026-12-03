@@ -6,11 +6,13 @@ import androidx.room.TypeConverters
 import com.burnout.app.data.local.dao.BodyMeasurementDao
 import com.burnout.app.data.local.dao.ExerciseDao
 import com.burnout.app.data.local.dao.RoutineDao
+import com.burnout.app.data.local.dao.UserExerciseProgressionDao
 import com.burnout.app.data.local.dao.WorkoutPlanDao
 import com.burnout.app.data.local.dao.WorkoutSessionDao
 import com.burnout.app.data.local.entity.BodyMeasurement
 import com.burnout.app.data.local.entity.Exercise
 import com.burnout.app.data.local.entity.Routine
+import com.burnout.app.data.local.entity.UserExerciseProgression
 import com.burnout.app.data.local.entity.WorkoutPlan
 import com.burnout.app.data.local.entity.WorkoutSession
 
@@ -20,13 +22,11 @@ import com.burnout.app.data.local.entity.WorkoutSession
         BodyMeasurement::class,
         Routine::class,
         WorkoutPlan::class,
-        WorkoutSession::class
-        // RoutineExercise, PlannedSet, PerformedExercise, PerformedSet are
-        // NOT listed here — they're embedded as JSON inside their parent
-        // entity's column (see Converters.kt), not separate tables.
+        WorkoutSession::class,
+        UserExerciseProgression::class,
     ],
-    version = 1,
-    exportSchema = true
+    version = 3,
+    exportSchema = true,
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
@@ -35,4 +35,5 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun routineDao(): RoutineDao
     abstract fun workoutPlanDao(): WorkoutPlanDao
     abstract fun workoutSessionDao(): WorkoutSessionDao
+    abstract fun userExerciseProgressionDao(): UserExerciseProgressionDao
 }
