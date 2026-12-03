@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import kotlinx.coroutines.launch
 import com.burnout.app.R
 import com.burnout.app.data.local.entity.Exercise
 import com.burnout.app.data.local.entity.ProgressionProfile
@@ -34,9 +35,6 @@ import com.burnout.app.ui.viewmodel.ActiveWorkoutViewModel
 import com.burnout.app.ui.viewmodel.WorkoutViewModel
 import com.burnout.app.util.UnitSystem
 import com.burnout.app.util.WeightConverter
-import kotlin.math.roundToInt
-
-private const val DEFAULT_LOW_REP_THRESHOLD = 5
 
 @Composable
 fun BattleReportScreen(
@@ -46,6 +44,7 @@ fun BattleReportScreen(
 ) {
     val activeState by activeWorkoutViewModel.uiState.collectAsState()
     val workoutState by workoutViewModel.uiState.collectAsState()
+    val scope = rememberCoroutineScope()
 
     val results = activeState.battleResults
     val routineId = activeState.routine?.id
@@ -68,10 +67,37 @@ fun BattleReportScreen(
             Surface(color = Color.Black, tonalElevation = 8.dp) {
                 Button(
                     onClick = {
-                        if (routineId != null) {
-                            workoutViewModel.updateRoutineWeights(routineId, results)
+                        scope.launch {
+                            results.forEach { result ->
+                                val ratingEnum = when (result.difficultyRating) {
+                                    1 -> com.burnout.app.domain.service.DifficultyRating.EASY
+                                    3 -> com.burnout.app.domain.service.DifficultyRating.GOOD
+                                    5 -> com.burnout.app.domain.service.DifficultyRating.FAIL
+                                    else -> com.burnout.app.domain.service.DifficultyRating.HARD
+                                }
+                                val currentProgression = workoutViewModel.getExerciseProgression(result.exerciseId)
+                                val newStallCount = if (ratingEnum == com.burnout.app.domain.service.DifficultyRating.HARD || ratingEnum == com.burnout.app.domain.service.DifficultyRating.FAIL) {
+                                    (currentProgression?.consecutiveHardOrFailCount ?: 0) + 1
+                                } else {
+                                    0
+                                }
+                                workoutViewModel.saveExerciseProgression(
+                                    com.burnout.app.data.local.entity.UserExerciseProgression(
+                                        exerciseId = result.exerciseId,
+                                        workingWeightKg = result.nextWeight,
+                                        targetReps = result.nextTargetReps ?: result.repsAchieved.takeIf { it > 0 } ?: currentProgression?.targetReps,
+                                        stepOverrideKg = currentProgression?.stepOverrideKg,
+                                        lastRating = ratingEnum.name,
+                                        consecutiveHardOrFailCount = newStallCount,
+                                        lastUpdatedEpochMillis = System.currentTimeMillis()
+                                    )
+                                )
+                            }
+                            if (routineId != null) {
+                                workoutViewModel.updateRoutineWeights(routineId, results)
+                            }
+                            onSaveComplete()
                         }
-                        onSaveComplete()
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -110,8 +136,12 @@ fun BattleReportScreen(
                             unitSystem = unitSystem,
                             profile = profile,
                             onRate = { rating ->
-                                adjustWeight(result, rating, exercise, profile)
-                                resultsVersion++
+                                scope.launch {
+                                    val minStepKg = workoutViewModel.resolveMinStepKg(exercise)
+                                    val currentProgression = workoutViewModel.getExerciseProgression(exercise.id)
+                                    adjustWeight(result, rating, exercise, workoutViewModel, minStepKg, currentProgression)
+                                    resultsVersion++
+                                }
                             }
                         )
                     }
@@ -234,10 +264,40 @@ private fun AdjustmentCard(
             Spacer(Modifier.height(16.dp))
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RatingButton(modifier = Modifier.weight(1f), result, 1, stringResource(R.string.easy).uppercase(), Color(0xFF4CAF50), onRate)
-                RatingButton(modifier = Modifier.weight(1f), result, 3, stringResource(R.string.good).uppercase(), theme.primary, onRate)
-                RatingButton(modifier = Modifier.weight(1f), result, 4, stringResource(R.string.hard).uppercase(), Color(0xFFFF9800), onRate)
-                RatingButton(modifier = Modifier.weight(1f), result, 5, stringResource(R.string.fail).uppercase(), Color(0xFFF44336), onRate)
+                val canOfferEasyAndGood = result.canOfferEasyAndGood
+
+                RatingButton(
+                    modifier = Modifier.weight(1f),
+                    isSelected = result.difficultyRating == 1,
+                    enabled = canOfferEasyAndGood,
+                    label = stringResource(R.string.easy).uppercase(),
+                    color = Color(0xFF4CAF50),
+                    onRate = { onRate(1) }
+                )
+                RatingButton(
+                    modifier = Modifier.weight(1f),
+                    isSelected = result.difficultyRating == 3,
+                    enabled = canOfferEasyAndGood,
+                    label = stringResource(R.string.good).uppercase(),
+                    color = theme.primary,
+                    onRate = { onRate(3) }
+                )
+                RatingButton(
+                    modifier = Modifier.weight(1f),
+                    isSelected = result.difficultyRating == 4,
+                    enabled = true,
+                    label = stringResource(R.string.hard).uppercase(),
+                    color = Color(0xFFFF9800),
+                    onRate = { onRate(4) }
+                )
+                RatingButton(
+                    modifier = Modifier.weight(1f),
+                    isSelected = result.difficultyRating == 5,
+                    enabled = true,
+                    label = stringResource(R.string.fail).uppercase(),
+                    color = Color(0xFFF44336),
+                    onRate = { onRate(5) }
+                )
             }
 
             Spacer(Modifier.height(24.dp))
@@ -299,24 +359,29 @@ private fun DirectionIndicator(diff: Double) {
 @Composable
 private fun RatingButton(
     modifier: Modifier = Modifier,
-    result: ExerciseResult,
-    rating: Int,
+    isSelected: Boolean,
+    enabled: Boolean = true,
     label: String,
     color: Color,
-    onRate: (Int) -> Unit
+    onRate: () -> Unit
 ) {
-    val isSelected = result.difficultyRating == rating
     Box(
         modifier = modifier
             .padding(horizontal = 4.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(if (isSelected) color.copy(alpha = 0.15f) else Color(0xFF2C343E))
             .border(2.dp, if (isSelected) color else Color.Transparent, RoundedCornerShape(12.dp))
-            .clickable { onRate(rating) }
+            .clickable(enabled = enabled, onClick = onRate)
             .padding(vertical = 12.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(label, color = if (isSelected) color else Color.Gray, fontSize = 11.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
+        Text(
+            label,
+            color = if (!enabled) Color.Gray.copy(alpha = 0.3f) else if (isSelected) color else Color.Gray,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Black,
+            letterSpacing = 1.sp
+        )
     }
 }
 
@@ -350,48 +415,35 @@ private fun MissingExerciseCard(result: ExerciseResult) {
     }
 }
 
-private fun adjustWeight(result: ExerciseResult, rating: Int, exercise: Exercise, profile: ProgressionProfile) {
-    result.difficultyRating = rating
+private fun adjustWeight(
+    result: ExerciseResult,
+    ratingInt: Int,
+    exercise: Exercise,
+    workoutViewModel: WorkoutViewModel,
+    minStepKg: Double,
+    currentProgression: com.burnout.app.data.local.entity.UserExerciseProgression?
+) {
+    result.difficultyRating = ratingInt
 
     if (!exercise.hasWeightProgression) return
 
-    val isBodyweightMode = exercise.supportsBodyweight && result.weightMode == WeightMode.BODYWEIGHT
-    val threshold = exercise.lowRepThreshold ?: DEFAULT_LOW_REP_THRESHOLD
-
-    if (isBodyweightMode && result.repsAchieved < threshold) {
-        applyRepProgression(result, rating)
-        return
+    val ratingEnum = when (ratingInt) {
+        1 -> com.burnout.app.domain.service.DifficultyRating.EASY
+        3 -> com.burnout.app.domain.service.DifficultyRating.GOOD
+        5 -> com.burnout.app.domain.service.DifficultyRating.FAIL
+        else -> com.burnout.app.domain.service.DifficultyRating.HARD
     }
 
-    applyWeightProgression(result, rating, exercise, profile)
-}
+    val isSignedOrAssisted = exercise.supportsAssistance || (exercise.supportsBodyweight && result.weightMode == WeightMode.BODYWEIGHT)
+    val input = com.burnout.app.domain.service.ProgressionInput(
+        currentWorkingWeightKg = result.weightUsed,
+        targetReps = result.repsAchieved.coerceAtLeast(1),
+        performedSets = emptyList(),
+        minStepKg = minStepKg,
+        isSignedOrAssisted = isSignedOrAssisted,
+        consecutiveHardOrFailCount = currentProgression?.consecutiveHardOrFailCount ?: 0
+    )
 
-private fun applyRepProgression(result: ExerciseResult, rating: Int) {
-    result.nextTargetReps = when (rating) {
-        1 -> result.repsAchieved + 3
-        2 -> result.repsAchieved + 2
-        3 -> result.repsAchieved + 1
-        4 -> result.repsAchieved
-        5 -> (result.repsAchieved - 1).coerceAtLeast(1)
-        else -> result.repsAchieved
-    }
-    result.nextWeight = result.weightUsed
-}
-
-private fun applyWeightProgression(result: ExerciseResult, rating: Int, exercise: Exercise, profile: ProgressionProfile) {
-    val baseKg = exercise.incrementFor(profile)
-
-    val jumpSmall = baseKg
-    val jumpMedium = baseKg * 2
-    val jumpLarge = baseKg * 4
-
-    result.nextWeight = when (rating) {
-        1 -> result.weightUsed + jumpLarge
-        2 -> result.weightUsed + jumpMedium
-        3 -> result.weightUsed + jumpSmall
-        4 -> result.weightUsed
-        5 -> (result.weightUsed * (if (result.weightUsed < 0) 1.1 else 0.9))
-        else -> result.weightUsed
-    }
-    result.nextTargetReps = null
+    val progressionResult = workoutViewModel.progressionService.calculateNextProgression(input, ratingEnum)
+    result.nextWeight = progressionResult.nextWorkingWeightKg
 }

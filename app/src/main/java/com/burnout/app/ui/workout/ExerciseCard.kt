@@ -8,6 +8,7 @@ import com.burnout.app.ui.routine.components.RoutineExerciseCard
 import com.burnout.app.ui.viewmodel.ActiveWorkoutViewModel
 import com.burnout.app.ui.viewmodel.RestTimerViewModel
 import com.burnout.app.ui.viewmodel.WorkoutViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun ExerciseCard(
@@ -20,8 +21,16 @@ fun ExerciseCard(
     workoutViewModel: WorkoutViewModel,
     restTimerViewModel: RestTimerViewModel,
     setCompletionStatus: Map<String, Boolean>,
-    onShowTypePicker: (Int) -> Unit
+    onShowTypePicker: (Int) -> Unit,
+    onReorder: () -> Unit,
 ) {
+    var minStepKg by remember { mutableDoubleStateOf(2.5) }
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(routineExercise.exerciseId) {
+        minStepKg = workoutViewModel.resolveMinStepKg(exerciseDetails)
+    }
+
     RoutineExerciseCard(
         modifier = modifier,
         exercise = routineExercise,
@@ -54,6 +63,24 @@ fun ExerciseCard(
         },
         getPreviousSet = { setIndex ->
             workoutViewModel.getPreviousSet(routineExercise.exerciseId, setIndex)
+        },
+        onReorder = onReorder,
+        minStepKg = minStepKg,
+        onUpdateStepOverride = { newStep ->
+            minStepKg = newStep
+            scope.launch {
+                val current = workoutViewModel.getExerciseProgression(exerciseDetails.id)
+                workoutViewModel.saveExerciseProgression(
+                    com.burnout.app.data.local.entity.UserExerciseProgression(
+                        exerciseId = exerciseDetails.id,
+                        workingWeightKg = current?.workingWeightKg,
+                        targetReps = current?.targetReps,
+                        stepOverrideKg = newStep,
+                        lastRating = current?.lastRating,
+                        consecutiveHardOrFailCount = current?.consecutiveHardOrFailCount ?: 0
+                    )
+                )
+            }
         }
     )
 }
