@@ -4,6 +4,8 @@ import androidx.room.TypeConverter
 import com.burnout.app.data.local.entity.PerformedExercise
 import com.burnout.app.data.local.entity.ProgressionProfile
 import com.burnout.app.data.local.entity.RoutineExercise
+import com.burnout.app.domain.model.Equipment
+import com.burnout.app.domain.model.Muscle
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -19,11 +21,18 @@ class Converters {
     private val json = Json { ignoreUnknownKeys = true }
 
     @TypeConverter
-    fun fromStringDoubleMap(map: Map<String, Double>): String = json.encodeToString(map)
+    fun fromMuscleDoubleMap(map: Map<Muscle, Double>): String = json.encodeToString(map)
 
     @TypeConverter
-    fun toStringDoubleMap(value: String): Map<String, Double> =
+    fun toMuscleDoubleMap(value: String): Map<Muscle, Double> =
         if (value.isBlank()) emptyMap() else json.decodeFromString(value)
+
+    @TypeConverter
+    fun fromEquipment(equipment: Equipment): String = equipment.name
+
+    @TypeConverter
+    fun toEquipment(value: String): Equipment =
+        runCatching { Equipment.valueOf(value) }.getOrDefault(Equipment.BODYWEIGHT)
 
     @TypeConverter
     fun fromProgressionProfile(profile: ProgressionProfile): String = profile.name
