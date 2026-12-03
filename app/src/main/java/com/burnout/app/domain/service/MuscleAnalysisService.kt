@@ -15,52 +15,13 @@ import java.util.concurrent.TimeUnit
  */
 object MuscleAnalysisService {
 
-    // Maps specific muscle names from exercise data to general SVG path IDs.
-    private val muscleMapping: Map<String, String> = mapOf(
-        // Chest
-        "Pectoralis Major" to "Chest",
-        "Pectoralis Major (Upper)" to "Chest",
-        // Back
-        "Latissimus Dorsi" to "Lats",
-        "Trapezius" to "Trapezius",
-        "Rhomboids" to "Trapezius",
-        "Erector Spinae" to "Lower_Back",
-        "Rotator Cuff" to "Upper_Back",
-        // Shoulders
-        "Deltoid (Anterior)" to "Delts",
-        "Deltoid (Lateral)" to "Delts",
-        "Deltoid (General)" to "Delts",
-        "Deltoid (Posterior)" to "Deltoids_Posterior",
-        // Arms
-        "Biceps Brachii" to "Biceps",
-        "Triceps Brachii" to "Triceps",
-        "Forearm Muscles" to "Forearms",
-        "Forearm Flexors" to "Forearms",
-        "Forearm Extensors" to "Forearms_Back",
-        // Legs
-        "Quadriceps" to "Quads",
-        "Hamstrings" to "Hamstrings",
-        "Adductors" to "Adductors",
-        "Calves" to "Calves",
-        "Gastrocnemius" to "Calves",
-        "Soleus" to "Calves",
-        "Tibialis Anterior" to "Tibialis",
-        "Abductors" to "Abductors",
-        // Glutes
-        "Gluteus Maximus" to "Glutes",
-        "Gluteus Medius" to "Glutes",
-        // Core
-        "Rectus Abdominis" to "Abs",
-        "Obliques" to "Obliques",
-        "Hip Flexors" to "Abs",
-    )
     /** Weighted sets (sets × muscle share) per week that count as "fully worked" for each diagram group. */
     private val fullIntensitySets = mapOf(
         // Chest
         "Chest" to 10.0,
         // Back
         "Lats" to 10.0,
-        "Trapezius" to 8.0,          // traps + rhomboids
+        "Traps" to 8.0,          // traps + rhomboids
         "Lower_Back" to 6.0,
         "Upper_Back" to 4.0,         // rotator cuff
         // Shoulders
@@ -84,6 +45,7 @@ object MuscleAnalysisService {
         "Abs" to 8.0,                // rectus abdominis + hip flexors
         "Obliques" to 5.0,
     )
+
     private fun calculateIntensity(
         sessions: List<WorkoutSession>,
         allExercises: List<Exercise>,
@@ -97,8 +59,8 @@ object MuscleAnalysisService {
                 val exercise = exerciseMap[pExercise.exerciseId] ?: continue
                 val setCount = pExercise.sets.count { it.setType != SetType.WARMUP }.toDouble()
 
-                exercise.targetedMuscles.forEach { (muscleName, percentage) ->
-                    val svgMuscleGroup = muscleMapping[muscleName] ?: return@forEach
+                exercise.targetedMuscles.forEach { (muscle, percentage) ->
+                    val svgMuscleGroup = muscle.svgGroup
                     setsByMuscle[svgMuscleGroup] =
                         (setsByMuscle[svgMuscleGroup] ?: 0.0) + setCount * percentage
                 }
@@ -106,8 +68,8 @@ object MuscleAnalysisService {
         }
 
         return setsByMuscle.mapValues { (group, sets) ->
-            val target = fullIntensitySets.getValue(group) * windowWeeks
-            (sets / target).coerceIn(0.0, 1.0)
+            val target = fullIntensitySets[group] ?: 10.0
+            (sets / (target * windowWeeks)).coerceIn(0.0, 1.0)
         }
     }
 
@@ -182,7 +144,7 @@ object MuscleAnalysisService {
         if (intensity.isEmpty()) return warnings
 
         val chest = intensity["Chest"] ?: 0.0
-        val back = (intensity["Lats"] ?: 0.0) + (intensity["Trapezius"] ?: 0.0) + (intensity["Upper_Back"] ?: 0.0)
+        val back = (intensity["Lats"] ?: 0.0) + (intensity["Traps"] ?: 0.0) + (intensity["Upper_Back"] ?: 0.0)
         val biceps = intensity["Biceps"] ?: 0.0
         val triceps = intensity["Triceps"] ?: 0.0
         val quads = intensity["Quads"] ?: 0.0
