@@ -223,15 +223,41 @@ class WorkoutViewModel @Inject constructor(
         return weight * (1.0 + (reps / 30.0))
     }
 
+    fun getPersonalRecordById(exerciseId: String): Double {
+        var max1RM = 0.0
+        uiState.value.workoutSessions.forEach { session ->
+            session.performedExercises.forEach { performed ->
+                if (performed.exerciseId == exerciseId) {
+                    performed.sets.forEach { set ->
+                        val weight = set.weight ?: 0.0
+                        val reps = set.reps ?: 1
+                        if (weight > 0.0) {
+                            val est = estimateOneRepMax(weight, reps)
+                            if (est > max1RM) max1RM = est
+                        }
+                    }
+                }
+            }
+        }
+        return max1RM
+    }
+
     fun getPersonalRecord(exerciseNameQuery: String): Double {
         return getPrFor(uiState.value.exercises, uiState.value.workoutSessions, exerciseNameQuery)
     }
 
     private fun getPrFor(exercises: List<Exercise>, sessions: List<WorkoutSession>, exerciseNameQuery: String): Double {
-        val targetIds = exercises
-            .filter { it.name.contains(exerciseNameQuery, ignoreCase = true) }
-            .map { it.id }
-            .toSet()
+        val exactMatch = exercises.find {
+            it.id.equals(exerciseNameQuery, ignoreCase = true) || it.name.equals(exerciseNameQuery, ignoreCase = true)
+        }
+        val targetIds = if (exactMatch != null) {
+            setOf(exactMatch.id)
+        } else {
+            exercises
+                .filter { it.name.equals(exerciseNameQuery, ignoreCase = true) }
+                .map { it.id }
+                .toSet()
+        }
 
         if (targetIds.isEmpty()) return 0.0
 

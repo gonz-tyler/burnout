@@ -119,7 +119,7 @@ fun ActiveWorkoutScreen(
 
             if (hasCompletedSet) {
                 val maxWeight = workingWeight ?: 0.0
-                val previousRecord = workoutViewModel.getPersonalRecord(routineExercise.exerciseName)
+                val previousRecord = workoutViewModel.getPersonalRecordById(routineExercise.exerciseId)
                 val isPr = maxWeight > previousRecord
                 val exerciseDetails = workoutState.exercises.find { it.id == routineExercise.exerciseId }
                 val weightMode = exerciseDetails?.let { activeViewModel.getWeightModeForExercise(it) } ?: WeightMode.WEIGHTED
